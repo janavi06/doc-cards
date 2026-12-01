@@ -1,36 +1,122 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#2457c5">
-<meta name="description" content="Search doctors by specialty, city, hospital, experience and qualifications.">
-<title>Find a Doctor</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Search doctors by specialty, city, hospital, experience and qualifications.">
+  <title>Care Directory</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-  <section class="search-panel" aria-label="Search and filter doctors">
-    <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="q" class="search" type="search" placeholder="Name, specialty, hospital, degree or location…" autocomplete="off" aria-label="Search doctors"></label>
-    <div class="filters">
-      <select id="f-city" aria-label="City"></select>
-      <select id="f-department" aria-label="Department"></select>
-      <select id="f-experience" aria-label="Experience"></select>
-      <select id="f-hospital" aria-label="Hospital"></select>
-      <select id="f-area" aria-label="Area"></select>
-      <button id="reset" class="ghost" type="button">Reset filters</button>
+  <div class="wrap">
+    <div id="banner" class="banner" hidden></div>
+
+    <section class="directory-search" aria-labelledby="search-title">
+      <div class="search-intro">
+        <span>CARE, CONSIDERED</span>
+        <h2 id="search-title">Find the right specialist.</h2>
+        <p>Explore trusted doctors, specialties and hospital locations.</p>
+      </div>
+
+      <form id="search-form" class="search-fields">
+        <label>Doctor name
+          <input id="search-name" type="search" placeholder="Search by doctor name" autocomplete="off">
+        </label>
+        <label>Specialization
+          <select id="search-specialty">
+            <option value="">All specialties</option>
+          </select>
+        </label>
+        <label>Location
+          <input id="search-location" type="search" placeholder="City, state or branch" autocomplete="off">
+        </label>
+        <button type="submit" class="search-submit">Search doctors</button>
+      </form>
+    </section>
+
+    <div class="directory-layout">
+      <aside class="filters-panel" aria-label="Doctor filters">
+        <div class="filters-heading">
+          <h2>Refine results</h2>
+          <button id="reset-filters" type="button">Reset</button>
+        </div>
+
+        <label>Experience
+          <select id="filter-experience">
+            <option value="">Any experience</option>
+            <option value="under10">Under 10 years</option>
+            <option value="10to20">10–20 years</option>
+            <option value="over20">Over 20 years</option>
+          </select>
+        </label>
+
+        <label>Hospital
+          <select id="filter-hospital">
+            <option value="">All hospitals</option>
+          </select>
+        </label>
+
+        <p class="filter-note">
+          Ratings and consultation fees aren’t listed in this record set.
+        </p>
+      </aside>
+
+      <main class="directory-results">
+        <header class="results-toolbar">
+          <div class="results-heading-spacer"></div>
+
+          <div class="results-controls">
+            <select id="sort-by" hidden aria-hidden="true" tabindex="-1">
+              <option value="default">Recommended</option>
+              <option value="experience">Experience</option>
+              <option value="rating" disabled>Rating · not listed</option>
+              <option value="fee" disabled>Consultation fee · not listed</option>
+            </select>
+            <nav class="view-toggle" aria-label="Choose doctor display">
+              <button type="button" data-view="card" aria-pressed="true" class="active">Cards</button>
+              <button type="button" data-view="list" aria-pressed="false">List</button>
+            </nav>
+          </div>
+        </header>
+
+        <div class="gridhead list-head" id="gridhead">
+          <div><b>Doctor</b></div>
+          <div><b>Qualifications</b><small>Key degrees</small></div>
+          <div><b>Department</b></div>
+          <div><b>Branch / Location</b></div>
+          <div><b>Experience</b></div>
+          <div><b>Actions</b></div>
+        </div>
+
+        <section id="rows" aria-live="polite"></section>
+      </main>
     </div>
-  </section>
-  <div id="banner" class="banner" hidden></div>
-  <div class="gridhead" id="gridhead">
-    <div><b>Name</b></div>
-    <div><b>Educational qualification</b></div>
-    <div><b>Working details</b></div>
+
+    <footer class="foot">
+      <nav id="pager" class="pager"></nav>
+      <label class="per">Per page
+        <select id="page-size">
+          <option>24</option>
+          <option>30</option>
+          <option>50</option>
+          <option>100</option>
+        </select>
+      </label>
+    </footer>
   </div>
-  <main id="rows" aria-live="polite"></main>
-  <footer class="foot"><nav id="pager" class="pager"></nav><label class="per">Per page <select id="page-size"><option>25</option><option>50</option><option>100</option></select></label></footer>
-</div>
-<script src="config.js"></script>
-<script src="app.js"></script>
+
+  <div id="profile-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <section class="profile-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+      <button class="modal-close" data-close aria-label="Close profile">×</button>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="doctors-data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
