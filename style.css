@@ -4235,3 +4235,982 @@ body[data-view="list"] #gridhead.list-head {
 }
 body[data-view="list"] .results-toolbar::before,
 body[data-view="list"] .results-toolbar::after { display: none !important; content: none !important; }
+
+/* Requested card refinements: identity hierarchy, hospital placement and separate city/area fields. */
+#rows.card-view .doctor-card.profile-card .doctor-identity-details {
+  justify-items: start;
+  text-align: left;
+}
+#rows.card-view .doctor-card.profile-card .doctor-identity-details span {
+  display: grid;
+  justify-items: start;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-detail {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  text-align: right;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-fact {
+  grid-column: 1;
+  grid-row: 1;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-actions {
+  grid-column: 1 / -1;
+}
+#rows.card-view .doctor-card.profile-card .doctor-location-head,
+#rows.card-view .doctor-card.profile-card .doctor-location-row {
+  grid-template-columns: minmax(130px, 1.25fr) minmax(105px, 1fr) minmax(125px, 1.15fr) minmax(90px, .8fr) minmax(105px, 1fr) minmax(75px, .65fr) minmax(115px, .95fr);
+}
+@media (max-width: 860px) {
+  #rows.card-view .doctor-card.profile-card .doctor-location-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  #rows.card-view .doctor-card.profile-card .doctor-location-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-detail {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    text-align: left;
+  }
+  #rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-fact {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+/* Follow-up card layout: hospital first, experience directly beside it, with larger type. */
+#rows.card-view .doctor-card.profile-card .doctor-card-meta {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-detail,
+#rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-fact {
+  grid-row: 1;
+  justify-self: start;
+  text-align: left;
+  font-size: 18px !important;
+  line-height: 1.3;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-detail { grid-column: 1; }
+#rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-fact { grid-column: 2; }
+#rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-detail small,
+#rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-fact small {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+  font-weight: 600;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-detail b,
+#rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-fact b {
+  font-size: 18px !important;
+  font-weight: 700;
+}
+#rows.card-view .doctor-card.profile-card .doctor-identity-details {
+  justify-items: start;
+  text-align: left;
+}
+#rows.card-view .doctor-card.profile-card .doctor-identity-details span {
+  display: flex;
+  justify-content: flex-start;
+  text-align: left;
+}
+#rows.card-view .doctor-card.profile-card .doctor-identity-details small::after { content: " :"; }
+@media (max-width: 900px) {
+  #rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-actions { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+  #rows.card-view .doctor-card.profile-card .doctor-card-meta {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-detail { grid-column: 1; }
+  #rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-fact { grid-column: 2; }
+}
+
+/* Align every practice-location value directly under its matching card heading. */
+#rows.card-view .doctor-card.profile-card .doctor-location-head,
+#rows.card-view .doctor-card.profile-card .doctor-location-row {
+  align-items: start;
+  text-align: left;
+}
+#rows.card-view .doctor-card.profile-card .doctor-location-head > b,
+#rows.card-view .doctor-card.profile-card .doctor-location-row > span {
+  min-width: 0;
+  justify-self: start;
+  text-align: left;
+}
+#rows.card-view .doctor-card.profile-card .doctor-location-head,
+#rows.card-view .doctor-card.profile-card .doctor-location-row {
+  grid-template-columns: minmax(130px, 1.25fr) minmax(105px, 1fr) minmax(125px, 1.15fr) minmax(90px, .8fr) minmax(105px, 1fr) minmax(75px, .65fr) minmax(115px, .95fr);
+}
+#rows.list-view .list-name-source-link,
+#rows.list-view .list-name-profile,
+#rows.list-view .list-name-source {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+#rows.list-view .list-name-profile,
+#rows.list-view .list-name-source-link { color: #557A3E; }
+@media (max-width: 860px) {
+  #rows.card-view .doctor-card.profile-card .doctor-location-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  #rows.card-view .doctor-card.profile-card .doctor-location-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* List view toolbar: keep doctor search beside the Cards/List switch. */
+body[data-view="list"] .results-toolbar {
+  align-items: center;
+  gap: 18px;
+}
+body[data-view="list"] #toolbar-search-slot {
+  flex: 1 1 460px;
+  min-width: 0;
+}
+body[data-view="list"] #toolbar-search-slot .directory-search {
+  display: block !important;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body[data-view="list"] #toolbar-search-slot .search-fields {
+  grid-template-columns: minmax(180px, 1fr) auto;
+  max-width: 520px;
+  margin: 0;
+}
+body[data-view="list"] #toolbar-search-slot .search-fields input { min-height: 36px; }
+body[data-view="list"] #toolbar-search-slot .search-submit { min-height: 36px; }
+body[data-view="list"] #gridhead.list-head > .list-search-header { display: none !important; }
+
+/* List filters: one calm grey base with crisp white controls. */
+body[data-view="list"] #card-controls-slot .filters-panel {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: 12px 14px;
+  margin: 0 0 18px;
+  padding: 18px;
+  border: 1px solid #DDE2DE !important;
+  border-radius: 10px;
+  background: #EEF1EF !important;
+  box-shadow: none !important;
+}
+body[data-view="list"] #card-controls-slot .filters-panel label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  color: #526057;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .025em;
+}
+body[data-view="list"] #card-controls-slot .filters-panel select,
+body[data-view="list"] #card-controls-slot .filters-panel input {
+  width: 100%;
+  min-height: 39px;
+  padding: 0 34px 0 11px;
+  border: 1px solid #D5DDD7 !important;
+  border-radius: 6px;
+  background-color: #FFFFFF !important;
+  color: #26372D;
+  font-size: 12px;
+  box-shadow: none;
+}
+body[data-view="list"] #card-controls-slot .filters-panel select:hover,
+body[data-view="list"] #card-controls-slot .filters-panel input:hover {
+  border-color: #AAB9AE !important;
+}
+body[data-view="list"] #card-controls-slot .filters-panel select:focus,
+body[data-view="list"] #card-controls-slot .filters-panel input:focus {
+  border-color: var(--accent) !important;
+  background-color: #FFFFFF !important;
+  outline: 2px solid rgba(106, 153, 78, .14);
+  outline-offset: 1px;
+}
+@media (max-width: 900px) {
+  body[data-view="list"] #card-controls-slot .filters-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  body[data-view="list"] #card-controls-slot .filters-panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 13px;
+  }
+}
+
+/* Keep all headings and values on the same column starts in Cards. */
+#rows.card-view .doctor-card.profile-card .doctor-education-head,
+#rows.card-view .doctor-card.profile-card .doctor-education-row {
+  grid-template-columns: minmax(120px, 1.2fr) minmax(0, 1fr) 64px;
+  align-items: start;
+  text-align: left;
+}
+#rows.card-view .doctor-card.profile-card .doctor-education-head > b,
+#rows.card-view .doctor-card.profile-card .doctor-education-row > * {
+  min-width: 0;
+  justify-self: start;
+  text-align: left !important;
+}
+#rows.card-view .doctor-card.profile-card .doctor-location-head,
+#rows.card-view .doctor-card.profile-card .doctor-location-row {
+  grid-template-columns: minmax(130px, 1.25fr) minmax(105px, 1fr) minmax(125px, 1.15fr) minmax(90px, .8fr) minmax(105px, 1fr) minmax(75px, .65fr) minmax(115px, .95fr);
+  align-items: start;
+  text-align: left;
+}
+#rows.card-view .doctor-card.profile-card .doctor-location-head > b,
+#rows.card-view .doctor-card.profile-card .doctor-location-row > span {
+  min-width: 0;
+  justify-self: start;
+  text-align: left;
+}
+#rows.list-view .list-name-website,
+#rows.list-view .list-name-source {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+#rows.list-view .list-name-website a { color: #557A3E; }
+@media (max-width: 760px) {
+  #rows.card-view .doctor-card.profile-card .doctor-education-head,
+  #rows.card-view .doctor-card.profile-card .doctor-education-row {
+    grid-template-columns: minmax(90px, 1fr) minmax(0, 1fr) 48px;
+  }
+}
+@media (max-width: 620px) {
+  body[data-view="list"] .results-toolbar { flex-wrap: wrap; align-items: center; }
+  body[data-view="list"] #toolbar-search-slot { flex-basis: 100%; order: 1; }
+  body[data-view="list"] .results-controls { margin-left: auto; }
+}
+
+/* Stack Website and Source as two clear rows in each List doctor name cell. */
+#rows.list-view .list-doctor-copy .list-name-website,
+#rows.list-view .list-doctor-copy .list-name-source {
+  display: flex !important;
+  width: 100%;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 4px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#rows.list-view .list-doctor-copy .list-name-website .ic,
+#rows.list-view .list-doctor-copy .list-name-source .ic {
+  flex: 0 0 14px;
+  margin-top: 1px;
+}
+
+
+/* Final list-view refinement: remove visual card treatment from filters and use the page's neutral grey base. */
+body[data-view="list"] #card-controls-slot .filters-panel {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  align-items: end;
+  gap: 12px 14px;
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  border: 1px solid #E1E5E2 !important;
+  border-radius: 8px;
+  background: #EEF1EF !important;
+  box-shadow: none !important;
+}
+body[data-view="list"] #card-controls-slot .filters-panel label {
+  color: #46534B;
+  font-size: 11px;
+  font-weight: 650;
+}
+body[data-view="list"] #card-controls-slot .filters-panel select {
+  min-height: 39px;
+  border: 1px solid #D8DEDA !important;
+  border-radius: 6px;
+  background-color: #FFFFFF !important;
+  color: #26372D;
+  box-shadow: none !important;
+}
+body[data-view="list"] #card-controls-slot .filters-panel select:focus {
+  border-color: var(--accent) !important;
+  outline: 2px solid rgba(106, 153, 78, .14);
+  outline-offset: 1px;
+}
+@media (max-width: 900px) {
+  body[data-view="list"] #card-controls-slot .filters-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  body[data-view="list"] #card-controls-slot .filters-panel { grid-template-columns: minmax(0, 1fr); padding: 13px; }
+}
+
+
+/* List rows: consistent soft-grey surface through the full card width. */
+#rows.list-view .list-doctor {
+  background: #EDEFEA;
+}
+#rows.list-view .list-doctor:hover {
+  background: #E6EAE4;
+}
+#rows.list-view .list-doctor > .list-cell {
+  background: transparent;
+}
+#rows.list-view .list-name {
+  align-items: flex-start;
+  gap: 9px;
+  background: #E6EAE4;
+}
+#rows.list-view .list-doctor-copy {
+  width: 100%;
+  min-width: 0;
+}
+#rows.list-view .list-name-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 9px;
+  margin-top: 7px;
+  color: #39483D;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+#rows.list-view .list-name-hospital {
+  font-weight: 600;
+}
+#rows.list-view .list-name-phone a {
+  color: #39483D;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#rows.list-view .list-name-source-line {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+  margin-top: 4px;
+  color: #667168;
+  font-size: 10.5px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+#rows.list-view .list-name-source-line a {
+  color: var(--accent-dark);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+#rows.list-view .list-name-source-line a:hover {
+  text-decoration: underline;
+}
+#rows.list-view .list-name-meta-label {
+  flex: 0 0 auto;
+  color: #4E5D52;
+  font-weight: 700;
+}
+
+/* Doctor identity: portrait on the left, details neatly stacked on the right. */
+#rows.list-view .list-name {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 13px 12px;
+  text-align: left;
+}
+#rows.list-view .list-doctor-identity {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 11px;
+}
+#rows.list-view .list-doctor-identity .list-photo {
+  flex: 0 0 58px;
+  width: 58px;
+  height: 64px;
+}
+#rows.list-view .list-doctor-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+#rows.list-view .list-doctor-copy > b {
+  display: block;
+  margin: 0 0 4px;
+  color: #203328;
+  font: 600 13px/1.35 var(--sans);
+  overflow-wrap: anywhere;
+}
+#rows.list-view .list-name-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 8px;
+  width: 100%;
+  color: #536157;
+  font-size: 11px;
+  line-height: 1.35;
+}
+#rows.list-view .list-name-hospital { font-weight: 600; }
+#rows.list-view .list-name-phone a { color: #536157; text-decoration: none; white-space: nowrap; }
+#rows.list-view .list-name-source-line {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 5px;
+  margin-top: 4px;
+  color: #657168;
+  font-size: 10.5px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+#rows.list-view .list-name-source-line a { color: #557A3E; text-decoration: none; overflow-wrap: anywhere; }
+#rows.list-view .list-name-source-line a:hover { text-decoration: underline; }
+#rows.list-view .list-name-icon { display: inline-flex; flex: 0 0 13px; width: 13px; height: 13px; color: #718078; }
+#rows.list-view .list-name-icon .ic { width: 13px; height: 13px; margin: 0; }
+
+/* Full-bleed grey band behind the complete filter area, while the doctor rows stay white. */
+body[data-view="list"] #card-controls-slot { position: relative; isolation: isolate; }
+body[data-view="list"] #card-controls-slot .filters-panel {
+  position: relative;
+  z-index: 0;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  margin: 0 0 18px;
+  padding: 17px 18px;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body[data-view="list"] #card-controls-slot .filters-panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: #EEF1EF;
+}
+#rows.list-view .list-doctor,
+#rows.list-view .list-doctor > .list-cell { background: #FFFFFF; }
+#rows.list-view .list-doctor:hover { background: #FAFBFA; }
+#rows.list-view .list-doctor:hover > .list-cell { background: transparent; }
+@media (max-width: 900px) {
+  body[data-view="list"] #card-controls-slot .filters-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  body[data-view="list"] #card-controls-slot .filters-panel { grid-template-columns: minmax(0, 1fr); padding: 14px 12px; }
+}
+
+
+/* Latest list identity layout: portrait and hospital/contact side-by-side,
+   doctor name and icon-only website/source details beneath. */
+#rows.list-view .list-name {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 12px 10px;
+  text-align: left;
+}
+#rows.list-view .list-doctor-identity {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+#rows.list-view .list-photo {
+  width: 58px;
+  height: 64px;
+  flex: none;
+}
+#rows.list-view .list-doctor-hospital {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  color: #26372D;
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+#rows.list-view .list-name-hospital {
+  color: #26372D;
+  font-size: 11px;
+  font-weight: 650;
+}
+#rows.list-view .list-name-phone {
+  color: #536258;
+  font-size: 11px;
+  font-weight: 500;
+}
+#rows.list-view .list-name-phone a { color: inherit; text-decoration: none; }
+#rows.list-view .list-doctor-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: left;
+}
+#rows.list-view .list-doctor-copy > b {
+  color: #203328;
+  font: 600 12px/1.35 var(--sans);
+  overflow-wrap: anywhere;
+}
+#rows.list-view .list-name-source-line {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 5px;
+  margin: 0;
+  color: #657168;
+  font-size: 10px;
+  line-height: 1.3;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#rows.list-view .list-name-icon {
+  display: inline-flex;
+  flex: 0 0 13px;
+  width: 13px;
+  height: 13px;
+  color: #718078;
+}
+#rows.list-view .list-name-icon .ic { width: 13px; height: 13px; margin: 0; }
+#rows.list-view .list-name-source-line a { color: #557A3E; text-decoration: none; overflow-wrap: anywhere; }
+#rows.list-view .list-name-source-line a:hover { text-decoration: underline; }
+
+/* Filters sit directly on the white page surface; no grey band or filter card. */
+body[data-view="list"] #card-controls-slot .filters-panel {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  align-items: end;
+  gap: 12px 14px;
+  margin: 0 0 18px;
+  padding: 8px 0 16px;
+  border: 0 !important;
+  border-radius: 0;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+}
+body[data-view="list"] #card-controls-slot .filters-panel::before { display: none !important; }
+body[data-view="list"] #card-controls-slot .filters-panel label { color: #46534B; }
+body[data-view="list"] #card-controls-slot .filters-panel select {
+  min-height: 39px;
+  border: 1px solid #D8DEDA !important;
+  border-radius: 6px;
+  background-color: #FFFFFF !important;
+  color: #26372D;
+  box-shadow: none !important;
+}
+@media (max-width: 900px) {
+  body[data-view="list"] #card-controls-slot .filters-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  body[data-view="list"] #card-controls-slot .filters-panel { grid-template-columns: minmax(0, 1fr); padding: 8px 0 14px; }
+}
+
+/* Final alignment refinement: headings and their data share identical column starts. */
+#rows.card-view .doctor-card.profile-card .doctor-education-head,
+#rows.card-view .doctor-card.profile-card .doctor-education-row {
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1.3fr) minmax(72px, .55fr);
+  gap: 14px;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+#rows.card-view .doctor-card.profile-card .doctor-education-head { margin: 0; }
+#rows.card-view .doctor-card.profile-card .doctor-education-row { margin: 0; }
+#rows.card-view .doctor-card.profile-card .doctor-location-head,
+#rows.card-view .doctor-card.profile-card .doctor-location-row {
+  grid-template-columns: minmax(125px, 1.2fr) minmax(105px, 1fr) minmax(120px, 1.15fr) minmax(85px, .75fr) minmax(105px, .95fr) minmax(72px, .65fr) minmax(125px, 1.1fr);
+  gap: 12px;
+  padding-left: 12px;
+  padding-right: 12px;
+  box-sizing: border-box;
+}
+#rows.card-view .doctor-card.profile-card .doctor-location-head { margin: 0; }
+#rows.card-view .doctor-card.profile-card .doctor-location-row { margin: 0; }
+#rows.card-view .doctor-card.profile-card .doctor-card-meta .hospital-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta .hospital-contact span,
+#rows.card-view .doctor-card.profile-card .doctor-card-meta .hospital-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: #34483A;
+  text-decoration: none;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta .hospital-contact .ic {
+  display: inline-flex;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  margin: 0;
+  color: #6A994E;
+}
+#rows.card-view .doctor-card.profile-card .doctor-summary { align-items: stretch; text-align: left; }
+#rows.card-view .doctor-card.profile-card .summary-heading { align-items: flex-start; text-align: left; }
+#rows.card-view .doctor-card.profile-card .summary-name { width: 100%; text-align: left; }
+#rows.card-view .doctor-card.profile-card .doctor-identity-details {
+  width: 100%;
+  margin: 0;
+  padding-left: 0;
+  justify-items: start;
+  text-align: left;
+}
+#rows.card-view .doctor-card.profile-card .doctor-identity-details span {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+}
+@media (max-width: 860px) {
+  #rows.card-view .doctor-card.profile-card .doctor-location-head { display: none; }
+  #rows.card-view .doctor-card.profile-card .doctor-location-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  #rows.card-view .doctor-card.profile-card .doctor-education-head,
+  #rows.card-view .doctor-card.profile-card .doctor-education-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 52px; gap: 8px; padding-left: 8px; padding-right: 8px; }
+}
+
+/* Final alignment: hospital + experience share a compact top row. */
+#rows.card-view .doctor-card.profile-card .doctor-card-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 8px;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta .hospital-contact {
+  grid-column: 1;
+  grid-row: 1;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  white-space: nowrap;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-fact {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  margin: 0;
+  white-space: nowrap;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-actions {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-content: flex-end;
+  margin: 0;
+}
+#rows.card-view .doctor-card.profile-card .doctor-identity-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-items: stretch;
+  gap: 7px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+#rows.card-view .doctor-card.profile-card .doctor-identity-details span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  gap: 1px;
+  text-align: left;
+}
+#rows.card-view .doctor-card.profile-card .doctor-identity-details small,
+#rows.card-view .doctor-card.profile-card .doctor-identity-details b {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+#rows.list-view .list-name-hospital,
+#rows.list-view .list-name-phone {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#rows.list-view .list-name-hospital .ic,
+#rows.list-view .list-name-phone .ic {
+  display: inline-flex;
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  margin: 0;
+  color: #6A994E;
+}
+@media (max-width: 620px) {
+  #rows.card-view .doctor-card.profile-card .doctor-card-meta { grid-template-columns: 1fr; }
+  #rows.card-view .doctor-card.profile-card .doctor-card-meta .hospital-contact,
+  #rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-fact,
+  #rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-actions {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+}
+
+/* Latest refinement: keep list names on one line and reclaim space from shortlist. */
+:root {
+  --list-columns: 46px minmax(180px, 1.12fr) minmax(300px, 2.05fr) minmax(70px, .48fr) minmax(112px, .78fr) minmax(150px, 1.02fr) minmax(120px, .82fr) 54px;
+}
+.gridhead.list-head,
+#rows.list-view .list-doctor {
+  grid-template-columns: var(--list-columns) !important;
+}
+#rows.list-view .list-name { min-width: 0; }
+#rows.list-view .list-doctor-copy { min-width: 0; }
+#rows.list-view .list-doctor-copy > b {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  line-height: 1.3;
+}
+#rows.list-view .list-name-source-line { white-space: nowrap; }
+#rows.list-view .list-name-source-line > span:last-child,
+#rows.list-view .list-name-source-line > a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#rows.list-view .list-actions { padding-left: 4px; padding-right: 4px; justify-content: center; }
+#rows.list-view .list-actions .shortlist-icon { width: 30px; min-width: 30px; }
+
+/* Cards: bring experience close to the hospital name on the same line. */
+#rows.card-view .doctor-card.profile-card .doctor-card-meta {
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+  column-gap: 10px;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta .hospital-contact {
+  grid-column: 1;
+  justify-self: start;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-fact {
+  grid-column: 2;
+  justify-self: start;
+  margin: 0;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-actions {
+  grid-column: 3;
+  justify-content: flex-end;
+}
+
+/* Keep designation, department and branch labels with their values on one line. */
+#rows.card-view .doctor-card.profile-card .doctor-identity-details {
+  align-items: flex-start;
+  gap: 5px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+#rows.card-view .doctor-card.profile-card .doctor-identity-details span {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 7px;
+  width: 100%;
+  text-align: left;
+}
+#rows.card-view .doctor-card.profile-card .doctor-identity-details small {
+  flex: 0 0 88px;
+  width: 88px;
+  margin: 0;
+  white-space: nowrap;
+}
+#rows.card-view .doctor-card.profile-card .doctor-identity-details small::after { content: ":"; }
+#rows.card-view .doctor-card.profile-card .doctor-identity-details b {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+@media (max-width: 620px) {
+  #rows.card-view .doctor-card.profile-card .doctor-card-meta { grid-template-columns: 1fr; row-gap: 6px; }
+  #rows.card-view .doctor-card.profile-card .doctor-card-meta .hospital-contact,
+  #rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-fact,
+  #rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-actions { grid-column: 1; grid-row: auto; justify-self: start; }
+}
+
+
+/* Final refinements: experience icon, compact identity labels and bookmark heading. */
+#rows.card-view .doctor-card.profile-card .doctor-card-meta { column-gap: 14px; }
+#rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-fact.experience-fact {
+  display: inline-flex; align-items: center; gap: 6px;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-fact.experience-fact .ic {
+  display: inline-flex; flex: 0 0 15px; width: 15px; height: 15px; margin: 0; color: var(--accent);
+}
+#rows.card-view .doctor-card.profile-card .doctor-identity-details span { gap: 6px; }
+#rows.card-view .doctor-card.profile-card .doctor-identity-details small {
+  flex: 0 0 auto; width: auto; min-width: 0;
+}
+.gridhead.list-head .shortlist-heading { display: flex; align-items: center; justify-content: center; }
+.gridhead.list-head .shortlist-heading b { display: inline-flex; align-items: center; justify-content: center; }
+.gridhead.list-head .shortlist-heading svg { width: 17px; height: 17px; display: block; }
+
+/* Latest refinement: compact source details beneath the doctor's name in list view. */
+#rows.list-view .doctor-source-meta,
+#rows:not(.card-view) .doctor-source-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  margin-top: 5px;
+  min-width: 0;
+}
+#rows.list-view .doctor-source-meta > span,
+#rows:not(.card-view) .doctor-source-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: var(--muted, #59695D);
+  font-size: 11px;
+  line-height: 1.35;
+}
+#rows.list-view .doctor-source-meta .ic,
+#rows:not(.card-view) .doctor-source-meta .ic {
+  display: inline-flex;
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  margin: 0;
+}
+#rows.list-view .doctor-source-meta a,
+#rows:not(.card-view) .doctor-source-meta a {
+  color: var(--accent, #6A994E);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+#rows.list-view .doctor-source-meta a:hover,
+#rows:not(.card-view) .doctor-source-meta a:hover { text-decoration: underline; }
+
+/* Keep card identity details aligned with the doctor's name's left edge. */
+#rows.card-view .doctor-card.profile-card .doctor-identity-details {
+  margin-left: 0;
+  padding-left: 0;
+  text-indent: 0;
+}
+#rows.card-view .doctor-card.profile-card .doctor-identity-details span {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+
+/* Requested refinement: breathing room before designation, department and branch in cards. */
+#rows.card-view .doctor-card.profile-card .doctor-identity-details {
+  margin-top: 12px;
+}
+
+
+/* Requested card alignment refinement:
+   indent identity details from the left, keep actions on the hospital/experience row,
+   and make the practice-locations section header more compact. */
+#rows.card-view .doctor-card.profile-card .doctor-identity-details {
+  margin-left: 18px;
+  padding-left: 0;
+  width: calc(100% - 18px);
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) max-content minmax(150px, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 0;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta .hospital-contact {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-fact.experience-fact {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: start;
+  white-space: nowrap;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-actions {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta .doctor-book,
+#rows.card-view .doctor-card.profile-card .doctor-card-meta .doctor-shortlist {
+  min-height: 32px;
+  padding: 0 11px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+#rows.card-view .doctor-card.profile-card .doctor-locations {
+  padding-top: 11px;
+  padding-bottom: 16px;
+}
+#rows.card-view .doctor-card.profile-card .doctor-locations h3 {
+  min-height: 0;
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.15;
+}
+@media (max-width: 900px) {
+  #rows.card-view .doctor-card.profile-card .doctor-card-meta {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    row-gap: 7px;
+  }
+  #rows.card-view .doctor-card.profile-card .doctor-card-meta .hospital-contact {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  #rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-fact.experience-fact {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  #rows.card-view .doctor-card.profile-card .doctor-card-meta > .summary-actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 620px) {
+  #rows.card-view .doctor-card.profile-card .doctor-identity-details {
+    margin-left: 10px;
+    width: calc(100% - 10px);
+  }
+}

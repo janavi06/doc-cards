@@ -144,7 +144,7 @@ function rowHTML(d) {
   const stack = (items, renderItem) => Array.from({length:multiCount}, (_, i) => `<div class="multi-entry">${items[i] ? renderItem(items[i]) : `<span class="empty">—</span>`}</div>`).join("");
   return `<article class="card" data-id="${d.id}" tabindex="0" role="button" aria-label="View ${esc(d.name)} profile">
     <div class="cell serial-cell" data-label="Sr. No.">${d.id + 1}</div>
-    <div class="cell doctor-cell"><div class="avatar">${safeUrl(d.photo)?`<img loading="lazy" src="${esc(safeUrl(d.photo))}" alt="">`:`<img loading="lazy" src="doctor-placeholder.png" alt="Doctor portrait">`}</div><div class="doctor-copy"><div class="name">${esc(d.name)}${d.verified?` <span class="verified-badge" title="Verified profile">✓</span>`:""}</div><small>${esc(lines(d.desig).join(" · ")||"NA")}</small>${d.regId||d.lastChecked?`<small class="record-meta">${d.regId?`Reg. ${esc(d.regId)}`:""}${d.regId&&d.lastChecked?" · ":""}${d.lastChecked?`Checked ${esc(d.lastChecked)}`:""}</small>`:""}</div></div>
+    <div class="cell doctor-cell"><div class="avatar">${safeUrl(d.photo)?`<img loading="lazy" src="${esc(safeUrl(d.photo))}" alt="">`:`<img loading="lazy" src="doctor-placeholder.webp" alt="Doctor portrait">`}</div><div class="doctor-copy"><div class="name">${esc(d.name)}${d.verified?` <span class="verified-badge" title="Verified profile">✓</span>`:""}</div><small>${esc(lines(d.desig).join(" · ")||"NA")}</small><div class="doctor-source-meta">${safeUrl(d.sourceUrl)?`<span class="doctor-source-website">${ic("globe")}<a href="${esc(safeUrl(d.sourceUrl))}" target="_blank" rel="noopener noreferrer">${esc(new URL(safeUrl(d.sourceUrl)).hostname)}</a></span>`:""}<span class="doctor-source-origin">${ic("link")}<span>${esc(d.hospital || (d.branches[0]?.hospital) || "Hospital")} Official Website</span></span></div>${d.regId||d.lastChecked?`<small class="record-meta">${d.regId?`Reg. ${esc(d.regId)}`:""}${d.regId&&d.lastChecked?" · ":""}${d.lastChecked?`Checked ${esc(d.lastChecked)}`:""}</small>`:""}</div></div>
     <div class="cell qualifications" data-label="Educational qualifications">${edu.length?edu.map(e=>`<div class="edu-item"><b>${dash(e.qual)}</b><span>${dash(e.spec)}</span><span>${dash(e.inst)}</span><em>${e.year?esc(e.year):"NA"}</em></div>`).join(""):`<span class="empty">NA</span>`}</div>
     <div class="cell" data-label="Experience">${hasExp(d)?`${esc(d.expText)} years`:`<span class="empty">NA</span>`}</div>
     <div class="cell multi-cell" data-label="Working at">${stack(hospitals, v => esc(v))}</div>
@@ -152,7 +152,7 @@ function rowHTML(d) {
     <div class="cell multi-cell" data-label="Department">${stack(depts, v => esc(v))}</div>
     <div class="cell multi-cell" data-label="Branch / Area">${stack(branches, b => `<span>${dash(b.branch||b.hospital)}</span>${b.area?`<small>${esc(b.area)}</small>`:""}`)}</div>
     <div class="cell multi-cell" data-label="State">${stack(states, v => esc(v))}</div>
-    <div class="cell multi-cell" data-label="Profile / Contact">${stack(branches, b => `<button class="profile-link profile-open" data-act="profile" data-id="${d.id}" type="button">View Profile</button>${b.phone?`<small>${esc(b.phone)}</small>`:d.phone?`<small>${esc(d.phone)}</small>`:""}`)}<div class="multi-entry record-meta">${d.phoneInternational?`<small>International: ${esc(d.phoneInternational)}</small>`:""}${safeUrl(d.sourceUrl)?`<small>Website: <a href="${esc(safeUrl(d.sourceUrl))}" target="_blank" rel="noopener noreferrer">${esc(new URL(safeUrl(d.sourceUrl)).hostname)}</a></small>`:""}${d.source?`<small>Source: ${esc(d.source)}</small>`:""}</div></div>
+    <div class="cell multi-cell" data-label="Profile / Contact">${stack(branches, b => `<button class="profile-link profile-open" data-act="profile" data-id="${d.id}" type="button">View Profile</button>${b.phone?`<small>${esc(b.phone)}</small>`:d.phone?`<small>${esc(d.phone)}</small>`:""}`)}</div>
     <div class="cell shortlist-cell" data-label="Shortlist"><button class="shortlist-icon${shortlist.has(d.name)?" on":""}" data-act="short" type="button" aria-label="${shortlist.has(d.name)?"Remove from":"Add to"} shortlist" aria-pressed="${shortlist.has(d.name)}">${shortlist.has(d.name)?"♥":"♡"}</button></div>
   </article>`;
 }
@@ -160,7 +160,7 @@ function cardTableHTML(d) {
   const branches = d.branches.length ? d.branches : [{hospital:d.hospital,branch:"",area:"",city:d.city||"",state:d.state||"",phone:d.phone}];
   const edu = d.education.map(parseEdu);
   const depts = lines(d.dept);
-  const photo = safeUrl(d.photo) ? `<img loading="lazy" src="${esc(safeUrl(d.photo))}" alt="">` : `<img loading="lazy" src="doctor-placeholder.png" alt="Doctor portrait">`;
+  const photo = safeUrl(d.photo) ? `<img loading="lazy" src="${esc(safeUrl(d.photo))}" alt="">` : `<img loading="lazy" src="doctor-placeholder.webp" alt="Doctor portrait">`;
   const branchesHtml = branches.map(b => `<div class="compact-entry"><b>${esc([b.hospital,b.branch].filter(Boolean).join(", ") || "NA")}</b>${b.area || b.city ? `<small>${esc([b.area,b.city].filter(Boolean).join(", "))}</small>` : ""}</div>`).join("");
   const qualifications = edu.length ? edu.map(e => `<div class="compact-edu"><b>${dash(e.qual)}</b><span>${dash(e.spec)}</span><span>${dash(e.inst)}</span><em>${e.year ? esc(e.year) : "NA"}</em></div>`).join("") : `<span class="empty">NA</span>`;
   return `<article class="compact-doctor" data-id="${d.id}">
@@ -209,14 +209,21 @@ function listTableHTML(d) {
   }).join("");
   const photo = safeUrl(d.photo)
     ? `<img loading="lazy" src="${esc(safeUrl(d.photo))}" alt="Portrait of ${esc(d.name)}">`
-    : `<img loading="lazy" src="doctor-placeholder.png" alt="Doctor portrait placeholder">`;
+    : `<img loading="lazy" src="doctor-placeholder.webp" alt="Doctor portrait placeholder">`;
   return `<article class="list-doctor" data-id="${d.id}">
     <div class="list-cell list-serial" data-label="Sr. No.">${d.id + 1}</div>
     <div class="list-cell list-name" data-label="Doctor">
-      <div class="list-photo">${photo}</div>
+      <div class="list-doctor-identity">
+        <div class="list-photo">${photo}</div>
+        <div class="list-doctor-hospital">
+          <span class="list-name-hospital">${ic("bldg")}<span>${esc(hospitalName)}</span></span>
+          ${appointmentPhoneHtml !== "NA" ? `<span class="list-name-phone">${ic("phone")}${appointmentPhoneHtml}</span>` : ""}
+        </div>
+      </div>
       <div class="list-doctor-copy">
         <b>${esc(d.name)}${d.verified ? ` <span class="verified-badge" title="Verified profile">✓</span>` : ""}</b>
-        <span class="list-name-hospital">Hospital: ${esc(hospitalName)}</span><span class="list-name-phone">Appointment: ${appointmentPhoneHtml}</span>
+        ${safeUrl(d.sourceUrl) ? `<div class="list-name-source-line"><span class="list-name-icon" aria-label="Website">${ic("globe")}</span><a href="${esc(safeUrl(d.sourceUrl))}" target="_blank" rel="noopener noreferrer">${esc(new URL(safeUrl(d.sourceUrl)).hostname)}</a></div>` : ""}
+        ${`<div class="list-name-source-line"><span class="list-name-icon" aria-label="Source">${ic("link")}</span><span>${esc(`${hospitalName} Official Website`)}</span></div>`}
       </div>
     </div>
     <div class="list-cell list-education" data-label="Educational qualifications">${qualificationHtml}</div>
@@ -240,15 +247,15 @@ function cardHTML(d) {
   const firstBranchText = [firstBranch.branch, firstBranch.area, firstBranch.city].filter(Boolean).join(", ") || "NA";
   const firstDepartment = depts[0] || "NA";
   const educationRows = edu.map(e => `<div class="doctor-education-row"><b title="${esc(e.qual)}">${esc(e.qual || "—")}</b><i>${ic("bldg")}${esc(e.inst || "—")}</i><em>${ic("cal")}${esc(e.year || "N/A")}</em></div>`).join("");
-  const locationRows = branches.map((b, i) => { const phone = b.phone || d.phone || ""; const phoneHtml = phone ? `<a href="tel:${esc(phone.replace(/[^\d+]/g, ""))}">${esc(phone)}</a>` : "NA"; return `<div class="doctor-location-row"><span data-label="Hospital" class="location-branch"><b>${esc(b.hospital || d.hospital || "NA")}</b></span><span data-label="Department">${esc(depts[i] || depts[0] || "NA")}</span><span data-label="Designation">${esc(desigs[i] || desigs[0] || "NA")}</span><span data-label="Area">${esc([b.branch, b.area, b.city].filter(Boolean).join(", ") || "NA")}</span><span data-label="Profile"><button class="profile-link" data-act="profile" data-id="${d.id}" type="button">View Profile</button></span><span data-label="Appointment Contact No.">${phoneHtml}</span></div>`; }).join("");
+  const locationRows = branches.map((b, i) => { const phone = b.phone || d.phone || ""; const phoneHtml = phone ? `<a href="tel:${esc(phone.replace(/[^\d+]/g, ""))}">${esc(phone)}</a>` : "NA"; return `<div class="doctor-location-row"><span data-label="Hospital" class="location-branch"><b>${esc(b.hospital || d.hospital || "NA")}</b></span><span data-label="Department">${esc(depts[i] || depts[0] || "NA")}</span><span data-label="Designation">${esc(desigs[i] || desigs[0] || "NA")}</span><span data-label="City">${esc(b.city || "NA")}</span><span data-label="Area">${esc([b.branch, b.area].filter(Boolean).join(", ") || "NA")}</span><span data-label="Profile"><button class="profile-link" data-act="profile" data-id="${d.id}" type="button">View Profile</button></span><span data-label="Appointment Contact No.">${phoneHtml}</span></div>`; }).join("");
   const appointment = d.phone ? `<a class="doctor-book" href="tel:${esc(d.phone.replace(/[^+\d]/g, ""))}">Book appointment</a>` : `<button class="doctor-book" type="button" data-act="book-sample">Book appointment</button>`;
   const extraSpecialties = depts.length > 1 ? `<p class="summary-specialties">${esc(depts.slice(1).join(", "))}</p>` : "";
-  const photo = safeUrl(d.photo) ? `<img src="${esc(safeUrl(d.photo))}" alt="Portrait of ${esc(d.name)}" loading="lazy">` : `<img src="doctor-placeholder.png" alt="Doctor portrait" loading="lazy">`;
+  const photo = safeUrl(d.photo) ? `<img src="${esc(safeUrl(d.photo))}" alt="Portrait of ${esc(d.name)}" loading="lazy">` : `<img src="doctor-placeholder.webp" alt="Doctor portrait" loading="lazy">`;
   const verified = d.verified ? `<span class="verified-badge" title="Verified profile" aria-label="Verified">✓</span>` : "";
   const ratingText = d.rating != null ? `${esc(d.rating)}${d.reviewCount != null ? ` · ${esc(d.reviewCount)} reviews` : ""}` : "Not provided";
   const feeText = d.consultationFee != null ? esc(d.consultationFee) : "Not provided";
   const availabilityText = d.availability ? esc(d.availability) : "Not listed";
-  return `<article class="doctor-card profile-card"><div class="doctor-card-top"><aside class="doctor-summary"><div class="summary-heading"><div class="doctor-photo">${photo}</div><div class="summary-name"><h2>${esc(d.name)} ${verified}</h2></div></div><div class="doctor-identity-details"><span><small>Department</small><b>${esc(firstDepartment)}</b></span><span><small>Area</small><b>${esc(firstBranchText)}</b></span></div></aside><section class="doctor-card-main"><div class="doctor-card-meta"><div class="summary-detail"><span><b>${esc(firstHospital)}</b></span></div>${hasExp(d) ? `<div class="summary-fact">${ic("cal")}<span>${esc(d.expText)} years experience</span></div>` : ""}<div class="summary-actions">${appointment}<button class="doctor-shortlist${shortlist.has(d.name) ? " on" : ""}" data-act="short" data-id="${d.id}" type="button" aria-pressed="${shortlist.has(d.name)}">${shortlist.has(d.name) ? "♥ Shortlist" : "♡ Shortlist"}</button></div></div><section class="doctor-education"><h3>${ic("cap")}Educational Qualifications</h3><div class="doctor-education-head"><b>Course</b><b>Institution</b><b>Year</b></div><div class="doctor-education-list">${educationRows || `<div class="doctor-education-row"><b>NA</b><i>—</i><em>N/A</em></div>`}</div></section></section></div><section class="doctor-locations"><h3>${ic("pin")}Practice Locations <span>${branches.length}</span></h3><div class="doctor-location-head"><b>Hospital</b><b>Department</b><b>Designation</b><b>Area</b><b>Profile</b><b>Appointment Contact No.</b></div>${locationRows}</section><div class="source-strip card-source-strip">${sourceUrl?`<span>${ic("globe")}Website: <a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(new URL(sourceUrl).hostname)} ↗</a></span><span class="sep"></span>`:""}<span>${ic("link")}Source: <b>${esc(sourceText)}</b></span></div></article>`;  return `<article class="doctor-card profile-card"><div class="doctor-card-top"><aside class="doctor-summary"><div class="summary-heading"><div class="doctor-photo">${photo}</div><div class="summary-name"><h2>${esc(d.name)} ${verified}</h2><p>${esc(desigs.join(" · ") || "NA")}</p></div></div><span class="department-pill">${esc(depts[0] || "Doctor")}</span>${extraSpecialties}<div class="summary-rule"></div><div class="summary-fact">${ic("pin")}<span>${esc(cityText || "NA")}</span></div>${hasExp(d) ? `<div class="summary-fact">${ic("cal")}<span>${esc(d.expText)} years experience</span></div>` : ""}<div class="summary-actions">${appointment}<button class="doctor-shortlist${shortlist.has(d.name) ? " on" : ""}" data-act="short" data-id="${d.id}" type="button" aria-pressed="${shortlist.has(d.name)}">${shortlist.has(d.name) ? "♥" : "♡"}</button></div></aside><section class="doctor-education"><h3>${ic("cap")}Education and qualifications</h3><div class="doctor-education-head"><b>Course</b><b>Institution</b><b>Year</b></div><div class="doctor-education-list">${educationRows || `<div class="doctor-education-row"><b>NA</b><i>—</i><em>N/A</em></div>`}</div></section></div><section class="doctor-locations"><h3>${ic("pin")}Practice locations <span>${branches.length}</span></h3><div class="doctor-location-head"><b>Branch / Hospital</b><b>Department</b><b>Designation</b><b>Location</b><b>Appointment contact</b><b>Doctor profile</b></div>${locationRows}</section></article>`;
+  return `<article class="doctor-card profile-card"><div class="doctor-card-top"><aside class="doctor-summary"><div class="summary-heading"><div class="doctor-photo">${photo}</div><div class="summary-name"><h2>${esc(d.name)} ${verified}</h2></div></div><div class="doctor-identity-details"><span><small>Designation</small><b>${esc(desigs[0] || "NA")}</b></span><span><small>Department</small><b>${esc(depts[0] || "NA")}</b></span><span><small>Branch</small><b>${esc(firstBranch.branch || "NA")}</b></span></div></aside><section class="doctor-card-main"><div class="doctor-card-meta"><div class="summary-detail hospital-contact"><span>${ic("bldg")}<b>${esc(firstHospital)}</b></span></div>${hasExp(d) ? `<div class="summary-fact experience-fact">${ic("cal")}<span>${esc(d.expText)} years experience</span></div>` : ""}<div class="summary-actions">${appointment}<button class="doctor-shortlist${shortlist.has(d.name) ? " on" : ""}" data-act="short" data-id="${d.id}" type="button" aria-pressed="${shortlist.has(d.name)}">${shortlist.has(d.name) ? "♥ Shortlist" : "♡ Shortlist"}</button></div></div><section class="doctor-education"><h3>${ic("cap")}Educational Qualifications</h3><div class="doctor-education-head"><b>Course</b><b>Institution</b><b>Year</b></div><div class="doctor-education-list">${educationRows || `<div class="doctor-education-row"><b>NA</b><i>—</i><em>N/A</em></div>`}</div></section></section></div><section class="doctor-locations"><h3>${ic("pin")}Practice Locations <span>${branches.length}</span></h3><div class="doctor-location-head"><b>Branch</b><b>Department</b><b>Designation</b><b>City</b><b>Area</b><b>Profile</b><b>Appointment Contact No.</b></div>${locationRows}</section><div class="source-strip card-source-strip">${sourceUrl?`<span>${ic("globe")}Website: <a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(new URL(sourceUrl).hostname)} ↗</a></span><span class="sep"></span>`:""}<span>${ic("link")}Source: <b>${esc(sourceText)}</b></span></div></article>`;  return `<article class="doctor-card profile-card"><div class="doctor-card-top"><aside class="doctor-summary"><div class="summary-heading"><div class="doctor-photo">${photo}</div><div class="summary-name"><h2>${esc(d.name)} ${verified}</h2><p>${esc(desigs.join(" · ") || "NA")}</p></div></div><span class="department-pill">${esc(depts[0] || "Doctor")}</span>${extraSpecialties}<div class="summary-rule"></div><div class="summary-fact">${ic("pin")}<span>${esc(cityText || "NA")}</span></div>${hasExp(d) ? `<div class="summary-fact">${ic("cal")}<span>${esc(d.expText)} years experience</span></div>` : ""}<div class="summary-actions">${appointment}<button class="doctor-shortlist${shortlist.has(d.name) ? " on" : ""}" data-act="short" data-id="${d.id}" type="button" aria-pressed="${shortlist.has(d.name)}">${shortlist.has(d.name) ? "♥" : "♡"}</button></div></aside><section class="doctor-education"><h3>${ic("cap")}Education and qualifications</h3><div class="doctor-education-head"><b>Course</b><b>Institution</b><b>Year</b></div><div class="doctor-education-list">${educationRows || `<div class="doctor-education-row"><b>NA</b><i>—</i><em>N/A</em></div>`}</div></section></div><section class="doctor-locations"><h3>${ic("pin")}Practice locations <span>${branches.length}</span></h3><div class="doctor-location-head"><b>Branch / Hospital</b><b>Department</b><b>Designation</b><b>Location</b><b>Appointment contact</b><b>Doctor profile</b></div>${locationRows}</section></article>`;
 }
 function openProfile(d, selectedBranchIndex = -1) {
   const branches = d.branches.length ? d.branches : [{hospital:d.hospital,branch:"",city:"",area:"",url:""}];
@@ -265,7 +272,7 @@ function openProfile(d, selectedBranchIndex = -1) {
   const chipHtml = chips.slice(0,3).map(c=>`<span>${esc(c)}</span>`).join("") + (chips.length>3?`<span class="more-chip">+${chips.length-3} More</span>`:"");
   const rows = branches.map((b, i)=>`<tr${i === selectedBranchIndex ? ' class="is-selected"' : ''}><td class="loc-name">${ic("bldg")}${dash(b.branch||b.hospital)}</td><td>${dash(d.dept)}</td><td>${dash(d.desig)}</td><td>${ic("pin")}${dash([b.area,b.city].filter(Boolean).join(", "))}</td><td>${phone?`${ic("phone")}<b>${phone}</b>`:dash("")}</td><td>${safeUrl(b.url)?`<a href="${esc(safeUrl(b.url))}" target="_blank" rel="noopener noreferrer">View Profile ↗</a>`:dash("")}</td></tr>`).join("");
   $("#modal-content").innerHTML = `<div class="profile-layout">
-  <aside class="profile-sidebar">${portrait?`<img class="profile-photo" src="${esc(portrait)}" alt="Portrait of ${esc(d.name)}">`:`<img class="profile-photo" src="doctor-placeholder.png" alt="Doctor portrait">`}<h2 id="modal-name">${esc(d.name)}${d.verified?` <span class="verified-badge" title="Verified profile">✓</span>`:""}</h2><span class="specialty">${esc(d.dept||d.desig||"Doctor")}</span>
+  <aside class="profile-sidebar">${portrait?`<img class="profile-photo" src="${esc(portrait)}" alt="Portrait of ${esc(d.name)}">`:`<img class="profile-photo" src="doctor-placeholder.webp" alt="Doctor portrait">`}<h2 id="modal-name">${esc(d.name)}${d.verified?` <span class="verified-badge" title="Verified profile">✓</span>`:""}</h2><span class="specialty">${esc(d.dept||d.desig||"Doctor")}</span>
     <div class="side-detail">${ic("steth")}<div><small>Department</small><b>${esc(d.dept||"NA")}</b></div></div>
     <div class="side-detail">${ic("user")}<div><small>Designation</small><b>${esc(d.desig||"NA")}</b></div></div>
     <div class="side-detail">${ic("pin")}<div><small>City</small><b>${esc(branches[0]?.city||"NA")}</b></div></div>
@@ -296,15 +303,14 @@ function render() {
   const controlsHome = $("#controls-home-slot");
   const searchPanel = viewControls.querySelector(".directory-search") || $("#toolbar-search-slot").querySelector(".directory-search") || gridhead.querySelector(".list-search-header .directory-search");
   const filtersPanel = viewControls.querySelector(".filters-panel") || $("#card-controls-slot").querySelector(".filters-panel");
-  const filterLabels = ["#filter-hospital", "#filter-experience", "#filter-department", "#filter-designation", "#filter-location", "#filter-qualification"].map(selector => $(selector).closest("label"));
+  const filterLabels = ["#filter-hospital", "#filter-department", "#filter-experience", "#filter-designation", "#filter-city", "#filter-location", "#filter-qualification"].map(selector => $(selector).closest("label"));
   controlsHome.append(viewControls);
   $("#toolbar-search-slot").append(searchPanel);
   $("#card-controls-slot").append(filtersPanel);
   filterLabels.forEach(label => filtersPanel.append(label));
-  filtersPanel.hidden = !isCard;
-  gridhead.innerHTML = isCard ? `<div><b>Doctor</b></div><div><b>Educational qualifications</b></div><div><b>Department</b></div><div><b>Hospital</b></div><div><b>Experience</b></div><div><b>Shortlist</b></div><div><b>Profile page</b></div>` : `<div class="list-search-header"></div><div><b>Sr. No.</b></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">Doctor</button><div class="list-filter-popover list-hospital-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">Education</button><div class="list-filter-popover list-qualification-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">Experience</button><div class="list-filter-popover list-experience-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">Department</button><div class="list-filter-popover list-department-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">Designation</button><div class="list-filter-popover list-designation-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">Branch</button><div class="list-filter-popover list-location-filter" hidden></div></div><div><b>Shortlist</b></div>`;
+  filtersPanel.hidden = false;
+  gridhead.innerHTML = isCard ? `<div><b>Doctor</b></div><div><b>Educational qualifications</b></div><div><b>Department</b></div><div><b>Hospital</b></div><div><b>Experience</b></div><div><b>Shortlist</b></div><div><b>Profile page</b></div>` : `<div><b>Sr. No.</b></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">Doctor</button><div class="list-filter-popover list-hospital-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">Education</button><div class="list-filter-popover list-qualification-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">Experience</button><div class="list-filter-popover list-experience-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">Department</button><div class="list-filter-popover list-department-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">Designation</button><div class="list-filter-popover list-designation-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">Branch</button><div class="list-filter-popover list-location-filter" hidden></div></div><div class="shortlist-heading" aria-label="Shortlist"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.75h12a1 1 0 0 1 1 1v15l-7-4-7 4v-15a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></b></div>`;
   if (!isCard) {
-    gridhead.querySelector(".list-search-header").append(searchPanel);
     const filterTargets = {"#filter-hospital":".list-hospital-filter","#filter-experience":".list-experience-filter","#filter-department":".list-department-filter","#filter-designation":".list-designation-filter","#filter-location":".list-location-filter","#filter-qualification":".list-qualification-filter"};
     Object.entries(filterTargets).forEach(([selector, target]) => {
       const source = $(selector);
@@ -334,11 +340,13 @@ function setupFilters() {
   const hospitals = unique(DOCS.flatMap(d => (d.branches || []).map(b => b.hospital).concat(d.hospital || [])));
   const departments = unique(DOCS.flatMap(d => lines(d.dept)));
   const designations = unique(DOCS.flatMap(d => lines(d.desig)));
+  const cities = unique(DOCS.flatMap(d => (d.branches || []).map(b => b.city)));
   const locations = unique(DOCS.flatMap(d => (d.branches || []).map(b => [b.branch, b.area, b.city, b.state].filter(Boolean).join(" · "))));
   const qualifications = unique(DOCS.flatMap(d => (d.education || []).map(e => parseEdu(e).qual)));
   optionSet($("#filter-hospital"), hospitals, "All hospitals");
   optionSet($("#filter-department"), departments, "All departments");
   optionSet($("#filter-designation"), designations, "All designations");
+  optionSet($("#filter-city"), cities, "All cities");
   optionSet($("#filter-location"), locations, "All locations");
   optionSet($("#filter-qualification"), qualifications, "All qualifications");
 }
@@ -348,6 +356,7 @@ function applyFilters() {
   const experience = $("#filter-experience").value;
   const department = $("#filter-department").value;
   const designation = $("#filter-designation").value;
+  const city = $("#filter-city").value;
   const location = $("#filter-location").value;
   const qualification = $("#filter-qualification").value;
   view = DOCS.filter(d => {
@@ -357,12 +366,13 @@ function applyFilters() {
     const hospitalMatch = !hospital || branchRecords.some(b => (b.hospital || d.hospital) === hospital);
     const departmentMatch = !department || lines(d.dept).includes(department);
     const designationMatch = !designation || lines(d.desig).includes(designation);
+    const cityMatch = !city || branchRecords.some(b => b.city === city);
     const locationMatch = !location || branchRecords.some(b => [b.branch, b.area, b.city, b.state].filter(Boolean).join(" · ") === location);
     const qualificationMatch = !qualification || (d.education || []).some(e => parseEdu(e).qual === qualification);
     const parsedYears = Number(d.exp ?? parseFloat(d.expText));
     const years = Number.isFinite(parsedYears) ? parsedYears : null;
     const experienceMatch = !experience || (years != null && experience === "0to5" && years >= 0 && years <= 5) || (years != null && experience === "6to10" && years > 5 && years <= 10) || (years != null && experience === "11to15" && years > 10 && years <= 15) || (years != null && experience === "16to20" && years > 15 && years <= 20) || (years != null && experience === "21to25" && years > 20 && years <= 25) || (years != null && experience === "26to30" && years > 25 && years <= 30) || (years != null && experience === "over30" && years > 30);
-    return nameMatch && hospitalMatch && experienceMatch && departmentMatch && designationMatch && locationMatch && qualificationMatch;
+    return nameMatch && hospitalMatch && experienceMatch && departmentMatch && designationMatch && cityMatch && locationMatch && qualificationMatch;
   });
   const sort = $("#sort-by").value;
   if (sort === "experience") view.sort((a, b) => (Number(b.exp) || parseFloat(b.expText) || 0) - (Number(a.exp) || parseFloat(a.expText) || 0));
@@ -402,7 +412,7 @@ $("#gridhead").addEventListener("click", e => {
 });
 $("#search-form").addEventListener("submit",e=>{e.preventDefault();applyFilters();});
 $("#search-name").addEventListener("input",applyFilters);
-["#filter-hospital","#filter-experience","#filter-department","#filter-designation","#filter-location","#filter-qualification","#sort-by"].forEach(s=>$(s).addEventListener("change",applyFilters));
+["#filter-hospital","#filter-experience","#filter-department","#filter-designation","#filter-city","#filter-location","#filter-qualification","#sort-by"].forEach(s=>$(s).addEventListener("change",applyFilters));
 
 $("#page-size").addEventListener("change",e=>{pageSize=+e.target.value;page=1;render();});
 $("#pager").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b)return;page=+b.dataset.p;render();window.scrollTo({top:0,behavior:"smooth"});});
