@@ -13,6 +13,8 @@
   <div class="wrap">
     <div id="banner" class="banner" hidden></div>
 
+    <div id="controls-home-slot">
+    <div id="view-controls" class="view-controls">
     <section class="directory-search" aria-labelledby="search-title">
       <div class="search-intro">
         <span>CARE, CONSIDERED</span>
@@ -20,52 +22,39 @@
         <p>Explore trusted doctors, specialties and hospital locations.</p>
       </div>
 
-      <form id="search-form" class="search-fields">
-        <label>Doctor name
-          <input id="search-name" type="search" placeholder="Search by doctor name" autocomplete="off">
-        </label>
-        <label>Specialization
-          <select id="search-specialty">
-            <option value="">All specialties</option>
-          </select>
-        </label>
-        <label>Location
-          <input id="search-location" type="search" placeholder="City, state or branch" autocomplete="off">
-        </label>
-        <button type="submit" class="search-submit">Search doctors</button>
+                  <form id="search-form" class="search-fields">
+        <input id="search-name" type="search" placeholder="Search..." aria-label="Search doctors" autocomplete="off">
+        <button type="submit" class="search-submit">Search</button>
       </form>
     </section>
 
-    <div class="directory-layout">
-      <aside class="filters-panel" aria-label="Doctor filters">
-        <div class="filters-heading">
-          <h2>Refine results</h2>
-          <button id="reset-filters" type="button">Reset</button>
-        </div>
-
+                  <aside class="filters-panel" aria-label="Doctor filters">
+        <label>Hospital<select id="filter-hospital"><option value="">All hospitals</option></select></label>
         <label>Experience
           <select id="filter-experience">
             <option value="">Any experience</option>
-            <option value="under10">Under 10 years</option>
-            <option value="10to20">10–20 years</option>
-            <option value="over20">Over 20 years</option>
+            <option value="0to5">0 to 5 years</option>
+            <option value="6to10">6 to 10 years</option>
+            <option value="11to15">11 to 15 years</option>
+            <option value="16to20">16 to 20 years</option>
+            <option value="21to25">21 to 25 years</option>
+            <option value="26to30">26 to 30 years</option>
+            <option value="over30">Over 30 years</option>
           </select>
         </label>
-
-        <label>Hospital
-          <select id="filter-hospital">
-            <option value="">All hospitals</option>
-          </select>
-        </label>
-
-        <p class="filter-note">
-          Ratings and consultation fees aren’t listed in this record set.
-        </p>
+        <label>Department<select id="filter-department"><option value="">All departments</option></select></label>
+        <label>Designation<select id="filter-designation"><option value="">All designations</option></select></label>
+        <label>Branch / Area<select id="filter-location"><option value="">All locations</option></select></label>
+        <label>Qualification<select id="filter-qualification"><option value="">All qualifications</option></select></label>
       </aside>
 
+
+    </div>
+    </div>
+    <div class="directory-layout">
       <main class="directory-results">
         <header class="results-toolbar">
-          <div class="results-heading-spacer"></div>
+          <div id="toolbar-search-slot" class="toolbar-search-slot"></div>
 
           <div class="results-controls">
             <select id="sort-by" hidden aria-hidden="true" tabindex="-1">
@@ -80,6 +69,7 @@
             </nav>
           </div>
         </header>
+        <div id="card-controls-slot"></div>
 
         <div class="gridhead list-head" id="gridhead">
           <div><b>Doctor</b></div>
