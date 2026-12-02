@@ -199,7 +199,7 @@ button {
   padding: 0 32px 0 12px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1.25 5.5 5.75 10 1.25' fill='none' stroke='%231E5AE0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 11px center no-repeat;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1.25 5.5 5.75 10 1.25' fill='none' stroke='%236A994E' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 11px center no-repeat;
   color: var(--ink);
   font-size: 13px;
   font-weight: 500;
@@ -5415,3 +5415,492 @@ body[data-view="list"] #card-controls-slot .filters-panel select {
   grid-template-columns: minmax(120px, 1.45fr) minmax(95px, 1fr) minmax(120px, 1.3fr) minmax(80px, .85fr) minmax(90px, 1fr) minmax(75px, .7fr) minmax(130px, 1.25fr);
 }
 
+
+
+/* Latest requested refinements: filter search, compact list experience, city and shortlist label. */
+#card-controls-slot .filters-panel .filter-search-label {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  margin-bottom: 2px;
+  color: var(--ink-body);
+  font-size: 11px;
+  font-weight: 600;
+}
+#card-controls-slot .filters-panel .filter-search-label input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font: 400 13px var(--sans);
+  outline: none;
+}
+#card-controls-slot .filters-panel .filter-search-label input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(106,153,78,.12);
+}
+.gridhead.list-head,
+#rows.list-view .list-doctor {
+  --list-columns: 54px minmax(155px, 1.05fr) minmax(230px, 1.55fr) 58px minmax(125px, .9fr) minmax(145px, 1fr) minmax(90px, .65fr) minmax(110px, .8fr) 112px;
+  grid-template-columns: var(--list-columns) !important;
+}
+#rows.list-view .list-experience {
+  font-size: 12px;
+  white-space: nowrap;
+}
+#rows.list-view .list-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#rows.list-view .list-actions .shortlist-icon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: auto;
+  min-width: 72px;
+  height: 38px;
+  padding: 2px 6px;
+  border: 1px solid #e0e7e2;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--muted);
+}
+#rows.list-view .list-actions .shortlist-icon small {
+  display: block;
+  color: inherit;
+  font-size: 9px;
+  line-height: 1.1;
+  font-weight: 500;
+}
+#rows.list-view .list-actions .shortlist-icon .shortlist-heart {
+  font-size: 15px;
+  line-height: 1;
+}
+#rows.list-view .list-actions .shortlist-icon.on,
+#rows.list-view .list-actions .shortlist-icon:has(.shortlist-heart.on) {
+  color: var(--heart);
+  border-color: #f0cbd4;
+  background: var(--heart-soft);
+}
+@media (max-width: 1180px) and (min-width: 901px) {
+  .gridhead.list-head,
+  #rows.list-view .list-doctor {
+    grid-template-columns: 46px minmax(140px, 1fr) minmax(200px, 1.4fr) 54px minmax(110px, .85fr) minmax(125px, .95fr) minmax(78px, .6fr) minmax(100px, .75fr) 90px !important;
+  }
+}
+@media (max-width: 900px) {
+  #rows.list-view .list-city { grid-column: 1 / -1; }
+}
+
+
+/* Follow-up refinements: per-filter search, compact S. NO., narrow City and wider Exp. */
+#card-controls-slot .filters-panel .filter-search-label { display: none !important; }
+.gridhead.list-head,
+#rows.list-view .list-doctor {
+  --list-columns: 48px minmax(150px, 1.05fr) minmax(220px, 1.5fr) 82px minmax(125px, .9fr) minmax(140px, 1fr) minmax(65px, .48fr) minmax(105px, .76fr) 90px;
+  grid-template-columns: var(--list-columns) !important;
+}
+.gridhead.list-head > div:first-child,
+#rows.list-view .list-serial {
+  white-space: nowrap;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+#rows.list-view .list-city {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.list-filter-search {
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin: 0 0 7px;
+  padding: 0 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  font: 400 12px var(--sans);
+  outline: none;
+}
+.list-filter-search:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(106,153,78,.12);
+}
+.list-filter-options {
+  display: flex;
+  flex-direction: column;
+  max-height: 240px;
+  overflow-y: auto;
+}
+.list-filter-option[hidden] { display: none !important; }
+.list-filter-option.selected {
+  background: var(--accent-soft) !important;
+  color: var(--accent-dark) !important;
+}
+@media (max-width: 1180px) and (min-width: 901px) {
+  .gridhead.list-head,
+  #rows.list-view .list-doctor {
+    grid-template-columns: 44px minmax(135px, 1fr) minmax(190px, 1.35fr) 76px minmax(110px, .85fr) minmax(120px, .95fr) minmax(58px, .45fr) minmax(95px, .75fr) 82px !important;
+  }
+}
+
+
+/* Final refinement: neutral filter surfaces, per-filter option search, and clean green accents. */
+#card-controls-slot .filters-panel,
+body[data-view="list"] #card-controls-slot .filters-panel {
+  background: #FFFFFF !important;
+  border: 1px solid #E1E8E1 !important;
+  box-shadow: none !important;
+}
+#card-controls-slot .filters-panel::before,
+#card-controls-slot .filters-panel::after { display: none !important; content: none !important; }
+#card-controls-slot .filters-panel label {
+  color: #46534B !important;
+}
+#card-controls-slot .filters-panel select,
+#card-controls-slot .filters-panel .filter-option-search {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid #D5DED5 !important;
+  border-radius: 5px;
+  background: #FFFFFF !important;
+  color: #26372D !important;
+  box-shadow: none !important;
+  font: 400 12px/1.3 var(--sans);
+}
+#card-controls-slot .filters-panel .filter-option-search {
+  min-height: 32px;
+  margin: 0 0 3px;
+  padding-right: 9px;
+}
+#card-controls-slot .filters-panel select:focus,
+#card-controls-slot .filters-panel .filter-option-search:focus {
+  border-color: var(--accent) !important;
+  outline: 2px solid rgba(106,153,78,.12);
+  outline-offset: 1px;
+  box-shadow: none !important;
+}
+#gridhead.list-head .list-filter-popover {
+  border-color: #D9E3D9 !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 8px 22px rgba(27,48,37,.12) !important;
+}
+#gridhead.list-head .list-filter-search {
+  border-color: #D5DED5 !important;
+  background: #FFFFFF !important;
+  color: var(--ink) !important;
+}
+#gridhead.list-head .list-filter-search:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgba(106,153,78,.12) !important;
+}
+#gridhead.list-head .list-filter-option:hover,
+#gridhead.list-head .list-filter-option.selected {
+  background: #EEF4E9 !important;
+  color: #557A3E !important;
+}
+#gridhead.list-head .list-column-filter {
+  color: #FFFFFF !important;
+  text-transform: uppercase;
+}
+#gridhead.list-head .list-column-filter span {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+#gridhead.list-head .list-column-filter span small {
+  color: inherit;
+  font: 600 8px/1 var(--sans);
+  letter-spacing: .04em;
+  opacity: .9;
+}
+#gridhead.list-head > div > b,
+#gridhead.list-head .shortlist-heading b {
+  text-transform: uppercase;
+}
+
+
+/* Searchable filter menus: the search field appears only after opening a filter. */
+#card-controls-slot .filters-panel label {
+  display: grid;
+  gap: 6px;
+}
+#card-controls-slot .card-filter-native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0,0,0,0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.card-filter-wrap { position: relative; min-width: 0; }
+.card-filter-trigger {
+  display: flex;
+  width: 100%;
+  min-height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid #D5DED5 !important;
+  border-radius: 5px;
+  background: #FFFFFF !important;
+  color: #26372D !important;
+  box-shadow: none !important;
+  font: 400 12px/1.3 var(--sans);
+  text-align: left;
+}
+.card-filter-trigger::after { content: "▾"; color: #6A994E; }
+.card-filter-trigger:hover,
+.card-filter-trigger:focus,
+.card-filter-trigger:focus-visible {
+  border-color: #6A994E !important;
+  background: #FFFFFF !important;
+  color: #26372D !important;
+  box-shadow: none !important;
+  outline: none;
+}
+.card-filter-popover {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  z-index: 120;
+  display: grid;
+  width: max(100%, 190px);
+  gap: 5px;
+  max-height: 280px;
+  padding: 9px;
+  overflow: hidden;
+  border: 1px solid #D9E3D9;
+  border-radius: 6px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 22px rgba(27,48,37,.12);
+}
+.card-filter-popover[hidden] { display: none !important; }
+.card-filter-search {
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 9px;
+  border: 1px solid #D5DED5 !important;
+  border-radius: 4px;
+  background: #FFFFFF !important;
+  color: #26372D !important;
+  box-shadow: none !important;
+  font: 400 12px/1.3 var(--sans);
+}
+.card-filter-search:focus,
+.card-filter-search:hover {
+  border-color: #6A994E !important;
+  background: #FFFFFF !important;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(106,153,78,.10) !important;
+}
+.card-filter-options {
+  display: grid;
+  gap: 2px;
+  max-height: 215px;
+  overflow-y: auto;
+}
+.card-filter-option {
+  width: 100%;
+  padding: 7px 8px;
+  border: 0 !important;
+  border-radius: 3px;
+  background: #FFFFFF !important;
+  color: #34483A !important;
+  box-shadow: none !important;
+  font: 400 12px/1.3 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+.card-filter-option:hover,
+.card-filter-option:focus,
+.card-filter-option:focus-visible,
+.card-filter-option.selected {
+  background: #EEF4E9 !important;
+  color: #557A3E !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+/* Remove browser/theme blue hover and focus treatments from list filter menus. */
+#gridhead.list-head .list-filter-option,
+#gridhead.list-head .list-filter-option:hover,
+#gridhead.list-head .list-filter-option:focus,
+#gridhead.list-head .list-filter-option:focus-visible,
+#gridhead.list-head .list-filter-option.selected {
+  background-color: #FFFFFF !important;
+  color: #34483A !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+#gridhead.list-head .list-filter-option:hover,
+#gridhead.list-head .list-filter-option:focus,
+#gridhead.list-head .list-filter-option:focus-visible,
+#gridhead.list-head .list-filter-option.selected {
+  background-color: #EEF4E9 !important;
+  color: #557A3E !important;
+}
+/* EXP and (IN YRS) share exactly the same heading typography. */
+#gridhead.list-head .list-column-filter .exp-heading-label,
+#gridhead.list-head .list-column-filter .exp-heading-label small {
+  display: block;
+  color: inherit !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  opacity: 1 !important;
+}
+#gridhead.list-head .list-column-filter .exp-heading-label small {
+  margin-top: 2px;
+}
+
+
+/* Keep opened filter menus above the List table header and rows. */
+body[data-view="list"] #card-controls-slot {
+  position: relative !important;
+  z-index: 80 !important;
+  isolation: isolate;
+}
+body[data-view="list"] #card-controls-slot .filters-panel {
+  position: relative !important;
+  z-index: 81 !important;
+  overflow: visible !important;
+}
+body[data-view="list"] #card-controls-slot .filters-panel label,
+body[data-view="list"] #card-controls-slot .card-filter-wrap {
+  position: relative;
+  z-index: 82;
+  overflow: visible !important;
+}
+body[data-view="list"] #card-controls-slot .card-filter-popover {
+  position: absolute !important;
+  z-index: 999 !important;
+  top: calc(100% + 5px);
+  left: 0;
+}
+body[data-view="list"] #gridhead.list-head {
+  position: relative !important;
+  z-index: 5 !important;
+}
+body[data-view="list"] #rows.list-view {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* Dropdown overlap repair: hide the original native select and raise only the open filter. */
+#card-controls-slot {
+  position: relative !important;
+  z-index: 100 !important;
+  overflow: visible !important;
+}
+#card-controls-slot .filters-panel {
+  position: relative !important;
+  z-index: 101 !important;
+  overflow: visible !important;
+}
+#card-controls-slot .filters-panel label {
+  position: relative;
+  z-index: 1;
+  overflow: visible !important;
+}
+#card-controls-slot .filters-panel label.filter-open {
+  z-index: 10000 !important;
+}
+#card-controls-slot .filters-panel select.card-filter-native {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+#card-controls-slot .card-filter-wrap {
+  position: relative !important;
+  z-index: 1;
+  overflow: visible !important;
+}
+#card-controls-slot .filters-panel label.filter-open .card-filter-wrap {
+  z-index: 10001 !important;
+}
+#card-controls-slot .card-filter-popover {
+  position: absolute !important;
+  z-index: 10002 !important;
+  top: calc(100% + 5px) !important;
+  left: 0 !important;
+  display: grid;
+  width: max(100%, 210px);
+  max-height: 290px;
+  overflow: hidden;
+}
+#card-controls-slot .card-filter-popover[hidden] {
+  display: none !important;
+}
+body[data-view="list"] #card-controls-slot,
+body[data-view="list"] #card-controls-slot .filters-panel {
+  z-index: 100 !important;
+  overflow: visible !important;
+}
+body[data-view="list"] #gridhead.list-head {
+  z-index: 2 !important;
+}
+body[data-view="list"] #rows.list-view {
+  z-index: 1 !important;
+}
+
+
+/* Stack the experience unit directly below the EXP heading. */
+#gridhead.list-head .list-column-filter.exp-column-filter {
+  align-items: center !important;
+}
+#gridhead.list-head .list-column-filter .exp-heading-label {
+  display: block !important;
+  flex: 1 1 auto;
+  line-height: 1.15 !important;
+  white-space: normal !important;
+  text-align: left;
+}
+#gridhead.list-head .list-column-filter .exp-heading-label small {
+  display: block !important;
+  margin-top: 2px !important;
+  font: inherit !important;
+  line-height: 1.15 !important;
+  color: inherit !important;
+}
+
+
+/* Keep EXP and (IN YRS) side by side on one line. */
+#gridhead.list-head .list-column-filter.exp-column-filter {
+  justify-content: flex-start !important;
+  align-items: center !important;
+}
+#gridhead.list-head .list-column-filter .exp-heading-label {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: baseline !important;
+  gap: 4px !important;
+  white-space: nowrap !important;
+  font: inherit !important;
+  line-height: inherit !important;
+  color: inherit !important;
+}
+#gridhead.list-head .list-column-filter .exp-heading-label small {
+  display: inline !important;
+  margin: 0 !important;
+  font: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+  color: inherit !important;
+}

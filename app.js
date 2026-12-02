@@ -198,6 +198,10 @@ function listTableHTML(d) {
     const designation = designations[i] || (designations.length === 1 ? designations[0] : "");
     return `<div class="list-simple-entry list-designation-entry">${esc(designation || "—")}</div>`;
   }).join("");
+  const cityRows = Array.from({length:practiceCount}, (_, i) => {
+    const branch = branches[i] || (branches.length === 1 ? branches[0] : {});
+    return `<div class="list-simple-entry">${esc(branch.city || d.city || "—")}</div>`;
+  }).join("");
   const branchRows = Array.from({length:practiceCount}, (_, i) => {
     const branch = branches[i] || (branches.length === 1 ? branches[0] : {});
     const branchName = branch.branch || branch.hospital || "—";
@@ -229,9 +233,10 @@ function listTableHTML(d) {
       </div>
     </div>
     <div class="list-cell list-education" data-label="Educational qualifications">${qualificationHtml}</div>
-    <div class="list-cell list-experience" data-label="Experience">${hasExp(d) ? `${esc(d.expText)} years` : "Not listed"}</div>
+    <div class="list-cell list-experience" data-label="Experience">${hasExp(d) ? esc(d.expText) : "Not listed"}</div>
     <div class="list-cell list-department" data-label="Department">${departmentRows}</div>
     <div class="list-cell list-designation" data-label="Designation">${designationRows}</div>
+    <div class="list-cell list-city" data-label="City">${cityRows}</div>
     <div class="list-cell list-areas" data-label="Branch">${branchRows}</div>
     <div class="list-cell list-actions" data-label="Shortlist">
       <button class="shortlist-icon${shortlist.has(d.name) ? " on" : ""}" data-act="short" data-id="${d.id}" type="button" aria-label="${shortlist.has(d.name) ? "Remove from" : "Add to"} shortlist" aria-pressed="${shortlist.has(d.name)}">♥</button>
@@ -314,13 +319,79 @@ function render() {
   $("#card-controls-slot").append(filtersPanel);
   filterLabels.forEach(label => filtersPanel.append(label));
   filtersPanel.hidden = false;
-  gridhead.innerHTML = isCard ? `<div><b>Doctor</b></div><div><b>Educational qualifications</b></div><div><b>Department</b></div><div><b>Hospital</b></div><div><b>Experience</b></div><div><b>Shortlist</b></div><div><b>Profile page</b></div>` : `<div><b>Sr. No.</b></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">Doctor</button><div class="list-filter-popover list-hospital-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">Education</button><div class="list-filter-popover list-qualification-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">Experience</button><div class="list-filter-popover list-experience-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">Department</button><div class="list-filter-popover list-department-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">Designation</button><div class="list-filter-popover list-designation-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">Branch</button><div class="list-filter-popover list-location-filter" hidden></div></div><div class="shortlist-heading" aria-label="Shortlist"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.75h12a1 1 0 0 1 1 1v15l-7-4-7 4v-15a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></b></div>`;
+  filtersPanel.querySelectorAll("label").forEach(label => {
+    const select = label.querySelector("select");
+    if (!select || label.querySelector(".card-filter-wrap")) return;
+    const caption = (label.childNodes[0]?.textContent || "Filter").trim();
+    const wrap = document.createElement("div");
+    wrap.className = "card-filter-wrap";
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "card-filter-trigger";
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.textContent = select.options[select.selectedIndex]?.textContent || "All";
+    const popover = document.createElement("div");
+    popover.className = "card-filter-popover";
+    popover.hidden = true;
+    const search = document.createElement("input");
+    search.type = "search";
+    search.className = "card-filter-search";
+    search.placeholder = "Search options...";
+    search.setAttribute("aria-label", `Search ${caption} options`);
+    search.autocomplete = "off";
+    const options = document.createElement("div");
+    options.className = "card-filter-options";
+    const refreshOptions = () => {
+      options.innerHTML = [...select.options].map((option, index) =>
+        `<button type="button" class="card-filter-option${option.selected ? " selected" : ""}" data-value="${esc(option.value)}">${esc(option.textContent)}</button>`
+      ).join("");
+    };
+    refreshOptions();
+    popover.append(search, options);
+    wrap.append(trigger, popover);
+    select.classList.add("card-filter-native");
+    label.append(wrap);
+    trigger.addEventListener("click", () => {
+      const opening = popover.hidden;
+      filtersPanel.querySelectorAll(".card-filter-popover").forEach(menu => menu.hidden = true);
+      filtersPanel.querySelectorAll(".card-filter-trigger").forEach(button => {
+        button.setAttribute("aria-expanded", "false");
+        button.closest("label")?.classList.remove("filter-open");
+      });
+      popover.hidden = !opening;
+      trigger.setAttribute("aria-expanded", String(opening));
+      if (opening) {
+        label.classList.add("filter-open");
+        search.value = "";
+        options.querySelectorAll(".card-filter-option").forEach(option => option.hidden = false);
+        search.focus();
+      }
+    });
+    search.addEventListener("input", () => {
+      const query = search.value.trim().toLowerCase();
+      options.querySelectorAll(".card-filter-option").forEach(option => option.hidden = !option.textContent.toLowerCase().includes(query));
+    });
+    options.addEventListener("click", event => {
+      const option = event.target.closest(".card-filter-option");
+      if (!option) return;
+      select.value = option.dataset.value;
+      trigger.textContent = select.options[select.selectedIndex]?.textContent || "All";
+      popover.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    select.addEventListener("change", () => {
+      trigger.textContent = select.options[select.selectedIndex]?.textContent || "All";
+      refreshOptions();
+    });
+  });
+  gridhead.innerHTML = isCard ? `<div><b>DOCTOR</b></div><div><b>EDUCATIONAL QUALIFICATIONS</b></div><div><b>DEPARTMENT</b></div><div><b>HOSPITAL</b></div><div><b>EXPERIENCE</b></div><div><b>SHORTLIST</b></div><div><b>PROFILE PAGE</b></div>` : `<div><b>S. NO.</b></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">DOCTOR</button><div class="list-filter-popover list-hospital-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">EDUCATION</button><div class="list-filter-popover list-qualification-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter exp-column-filter" type="button" aria-expanded="false"><span class="exp-heading-label">EXP <small>(IN YRS)</small></span></button><div class="list-filter-popover list-experience-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">DEPARTMENT</button><div class="list-filter-popover list-department-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">DESIGNATION</button><div class="list-filter-popover list-designation-filter" hidden></div></div><div><b>CITY</b></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">BRANCH</button><div class="list-filter-popover list-location-filter" hidden></div></div><div class="shortlist-heading" aria-label="Shortlist"><b>SHORTLIST</b></div>`;
   if (!isCard) {
     const filterTargets = {"#filter-hospital":".list-hospital-filter","#filter-experience":".list-experience-filter","#filter-department":".list-department-filter","#filter-designation":".list-designation-filter","#filter-location":".list-location-filter","#filter-qualification":".list-qualification-filter"};
     Object.entries(filterTargets).forEach(([selector, target]) => {
       const source = $(selector);
       const popover = gridhead.querySelector(target);
-      popover.innerHTML = [...source.options].map(option => `<button type="button" class="list-filter-option${option.selected ? " selected" : ""}" data-filter="${selector.slice(1)}" data-value="${esc(option.value)}">${esc(option.textContent)}</button>`).join("");
+      popover.innerHTML = `<input class="list-filter-search" type="search" placeholder="Search..." aria-label="Search ${selector.slice(1)} options" autocomplete="off"><div class="list-filter-options">${[...source.options].map(option => `<button type="button" class="list-filter-option${option.selected ? " selected" : ""}" data-filter="${selector.slice(1)}" data-value="${esc(option.value)}">${esc(option.textContent)}</button>`).join("")}</div>`;
     });
   }  $("#rows").classList.toggle("card-view", isCard);
   $("#rows").classList.toggle("list-view", !isCard);
@@ -395,6 +466,22 @@ function applyFilters() {
     b.setAttribute("aria-label",`${on?"Remove from":"Add to"} shortlist`);
   });
 }
+document.addEventListener("click", e => {
+  if (e.target.closest("#card-controls-slot")) return;
+  document.querySelectorAll("#card-controls-slot .card-filter-popover").forEach(menu => menu.hidden = true);
+  document.querySelectorAll("#card-controls-slot .card-filter-trigger").forEach(button => {
+    button.setAttribute("aria-expanded", "false");
+    button.closest("label")?.classList.remove("filter-open");
+  });
+});
+$("#gridhead").addEventListener("input", e => {
+  const search = e.target.closest(".list-filter-search");
+  if (!search) return;
+  const query = search.value.trim().toLowerCase();
+  search.parentElement.querySelectorAll(".list-filter-option").forEach(option => {
+    option.hidden = !option.textContent.toLowerCase().includes(query);
+  });
+});
 $("#gridhead").addEventListener("click", e => {
   const option = e.target.closest(".list-filter-option");
   if (option) {

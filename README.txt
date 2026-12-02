@@ -21,3 +21,40 @@ Latest layout refinement
 - Missing institution/year values are labelled 'Not listed'; no real doctor credentials or graduation years have been invented.
 - Each branch/location row has its own profile link when the source data provides a usable URL; otherwise it opens the local doctor details.
 - Department, designation, branch and profile actions are aligned by practice row.
+
+Latest refinements
+- Each list-column filter menu includes its own search field.
+- Shortlist rows remain heart-only; the column header reads Shortlist.
+- City column is narrower and Exp column is wider.
+- S. NO. header is compact and stays on one line.
+- Filter focus and dropdown accents use the directory green.
+
+
+Latest requested refinements
+- List-view column headings are uppercase.
+- The experience heading reads EXP with (IN YRS) directly underneath.
+- Every filter in both Cards and List view includes an option-search field inside the filter.
+- Filter surfaces are white/neutral with green focus and selection accents; blue styling has been removed from the filter panels.
+
+
+Additional filter refinement
+- All existing doctor records remain bundled in doctors-data.js; the dataset was retained unchanged.
+- Card-view filters now open a dropdown popover. Each popover has its own search field at the top, followed by searchable options.
+- List-view column filter popovers keep their search field at the top.
+- The EXP heading and (IN YRS) subheading use matching font size, weight and color.
+- Blue hover/focus states have been removed from filter options; hover and selection use the directory's soft green treatment.
+
+
+Latest List-view fixes
+- Opened filter dropdowns in List view now stack above the green table header and doctor rows instead of being hidden behind them.
+- Experience values in List-view rows display only the number (for example, 25 or 22+); the separate EXP (IN YRS) heading remains unchanged.
+
+
+Dropdown overlap repair
+- The underlying native select is now fully hidden after its searchable custom dropdown is created, preventing duplicate dropdown controls.
+- The currently opened filter is raised above adjacent filter labels and the doctor table.
+- Closing or switching filters resets the open-filter stacking state.
+
+Experience heading refinement: (IN YRS) is explicitly placed on the line directly below EXP in the List-view column heading.
+
+Experience heading final adjustment: EXP and (IN YRS) appear beside each other on one line, with matching font styling.
