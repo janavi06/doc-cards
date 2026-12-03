@@ -17,6 +17,13 @@ const filterOptionHTML = (option, id) => {
   const checked = selectedFilters[id]?.has(option.value) || false;
   return `<button type="button" role="checkbox" aria-checked="${checked}" class="FILTER_OPTION_CLASS${checked ? " selected" : ""}" data-filter="${id}" data-value="${esc(option.value)}"><span class="filter-option-check" aria-hidden="true"></span><span>${esc(option.textContent)}</span></button>`;
 };
+const selectAllHTML = (id, className) => {
+  const select = document.getElementById(id);
+  const allValues = [...(select?.options || [])].filter(option => option.value).map(option => option.value);
+  const allSelected = allValues.length > 0 && allValues.every(value => selectedFilters[id]?.has(value));
+  return `<button type="button" role="checkbox" aria-checked="${allSelected}" class="${className} filter-select-all${allSelected ? " selected" : ""}" data-select-all="${id}"><span class="filter-option-check" aria-hidden="true"></span><span>Select All</span></button>`;
+};
+
 let activeFilterId = null;
 
 let shortlist;
@@ -358,7 +365,7 @@ function render() {
     const options = document.createElement("div");
     options.className = "card-filter-options";
     const refreshOptions = () => {
-      options.innerHTML = [...select.options].filter(option => option.value).map(option =>
+      options.innerHTML = selectAllHTML(select.id, "card-filter-option") + [...select.options].filter(option => option.value).map(option =>
         filterOptionHTML(option, select.id).replace("FILTER_OPTION_CLASS", "card-filter-option")
       ).join("");
     };
@@ -389,8 +396,19 @@ function render() {
       options.querySelectorAll(".card-filter-option").forEach(option => option.hidden = !option.textContent.toLowerCase().includes(query));
     });
     options.addEventListener("click", event => {
+      const selectAll = event.target.closest("[data-select-all]");
+      if (selectAll) {
+        event.preventDefault(); event.stopPropagation();
+        const id = selectAll.dataset.selectAll, values = selectedFilters[id];
+        const all = [...select.options].filter(item => item.value).map(item => item.value);
+        const shouldSelect = !all.every(value => values.has(value));
+        values.clear(); if (shouldSelect) all.forEach(value => values.add(value));
+        refreshOptions(); activeFilterId = id; applyFilters();
+        popover.hidden = false; trigger.setAttribute("aria-expanded", "true"); label.classList.add("filter-open");
+        return;
+      }
       const option = event.target.closest(".card-filter-option");
-      if (!option) return;
+      if (!option || option.dataset.selectAll) return;
       event.preventDefault();
       event.stopPropagation();
       const values = selectedFilters[select.id];
@@ -417,7 +435,7 @@ function render() {
     Object.entries(filterTargets).forEach(([selector, target]) => {
       const source = $(selector);
       const popover = gridhead.querySelector(target);
-      popover.innerHTML = `<input class="list-filter-search" type="search" placeholder="Search..." aria-label="Search ${selector.slice(1)} options" autocomplete="off"><div class="list-filter-options">${[...source.options].filter(option => option.value).map(option => filterOptionHTML(option, selector.slice(1)).replace("FILTER_OPTION_CLASS", "list-filter-option")).join("")}</div>`;
+      popover.innerHTML = `<input class="list-filter-search" type="search" placeholder="Search..." aria-label="Search ${selector.slice(1)} options" autocomplete="off"><div class="list-filter-options">${selectAllHTML(selector.slice(1), "list-filter-option")}${[...source.options].filter(option => option.value).map(option => filterOptionHTML(option, selector.slice(1)).replace("FILTER_OPTION_CLASS", "list-filter-option")).join("")}</div>`;
     });
   }  $("#rows").classList.toggle("card-view", isCard);
   $("#rows").classList.toggle("list-view", !isCard);
@@ -435,7 +453,7 @@ function render() {
       const select = $("#" + activeFilterId);
       const options = menu.querySelector(".card-filter-options");
       if (select && options) {
-        options.innerHTML = [...select.options].filter(item => item.value).map(item =>
+        options.innerHTML = selectAllHTML(activeFilterId, "card-filter-option") + [...select.options].filter(item => item.value).map(item =>
           filterOptionHTML(item, activeFilterId).replace("FILTER_OPTION_CLASS", "card-filter-option")
         ).join("");
       }
@@ -456,7 +474,7 @@ function render() {
         const select = $("#" + activeFilterId);
         const options = menu.querySelector(".list-filter-options");
         if (select && options) {
-          options.innerHTML = [...select.options].filter(item => item.value).map(item =>
+          options.innerHTML = selectAllHTML(activeFilterId, "list-filter-option") + [...select.options].filter(item => item.value).map(item =>
             filterOptionHTML(item, activeFilterId).replace("FILTER_OPTION_CLASS", "list-filter-option")
           ).join("");
         }
@@ -558,6 +576,21 @@ $("#gridhead").addEventListener("input", e => {
   });
 });
 $("#gridhead").addEventListener("click", e => {
+  const selectAll = e.target.closest(".list-filter-option[data-select-all]");
+  if (selectAll) {
+    e.preventDefault(); e.stopPropagation();
+    const id = selectAll.dataset.selectAll, values = selectedFilters[id], select = $("#" + id);
+    const all = [...(select?.options || [])].filter(item => item.value).map(item => item.value);
+    const shouldSelect = !all.every(value => values.has(value));
+    values.clear(); if (shouldSelect) all.forEach(value => values.add(value));
+    activeFilterId = id; applyFilters();
+    const stillOpen = $("#gridhead").querySelector(".list-" + ({
+      "filter-hospital":"hospital", "filter-experience":"experience", "filter-department":"department",
+      "filter-designation":"designation", "filter-location":"location", "filter-qualification":"qualification"
+    }[id]) + "-filter");
+    if (stillOpen) { stillOpen.hidden = false; stillOpen.closest(".list-filterable-header")?.querySelector(".list-column-filter")?.setAttribute("aria-expanded", "true"); }
+    return;
+  }
   const option = e.target.closest(".list-filter-option");
   if (option) {
     e.preventDefault();

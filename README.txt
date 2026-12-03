@@ -69,3 +69,9 @@ Latest layout adjustment
 - The filter panel now appears above the search field and Cards/List view toggle.
 - The search field and Cards/List toggle are positioned together below the filters.
 - Existing doctor data, filter behavior, cards, list layout and other features are retained.
+
+
+Select-all filter refinement
+- Added a Select All checkbox at the top of every filter dropdown in both Cards and List views.
+- Select All checks every option for that filter; unchecking it clears that filter's selected options.
+- Individual options remain multi-selectable, and the dropdown stays open while selections are changed.
