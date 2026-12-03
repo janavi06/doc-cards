@@ -58,3 +58,8 @@ Dropdown overlap repair
 Experience heading refinement: (IN YRS) is explicitly placed on the line directly below EXP in the List-view column heading.
 
 Experience heading final adjustment: EXP and (IN YRS) appear beside each other on one line, with matching font styling.
+
+
+Latest requested changes
+- Added a checkbox indicator at the left of each option in Card and List filter dropdowns. The checked box indicates the currently selected filter option.
+- Removed the City column from List view; the remaining columns and doctor records are retained.

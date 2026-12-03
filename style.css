@@ -5904,3 +5904,50 @@ body[data-view="list"] #rows.list-view {
   letter-spacing: inherit !important;
   color: inherit !important;
 }
+
+
+/* Filter option selection indicator */
+.card-filter-option,
+.list-filter-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  text-align: left;
+}
+.filter-option-check {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  border: 1.4px solid #AAB8AC;
+  border-radius: 3px;
+  background: #fff;
+}
+.card-filter-option.selected .filter-option-check,
+.list-filter-option.selected .filter-option-check {
+  border-color: #6A994E;
+  background: #6A994E;
+}
+.card-filter-option.selected .filter-option-check::after,
+.list-filter-option.selected .filter-option-check::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+/* List view no longer includes a City column. */
+@media (min-width: 901px) {
+  .gridhead.list-head,
+  #rows.list-view .list-doctor {
+    --list-columns: 48px minmax(150px, 1.05fr) minmax(220px, 1.5fr) 82px minmax(125px, .9fr) minmax(140px, 1fr) minmax(105px, .76fr) 90px;
+    grid-template-columns: var(--list-columns) !important;
+  }
+}
+

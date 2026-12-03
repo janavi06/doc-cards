@@ -4,6 +4,21 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const lines = v => String(v ?? "").split(/\r?\n/).map(x => x.trim()).filter(Boolean);
 let DOCS = [], view = [], page = 1, pageSize = C.PAGE_SIZE || 25;
+const selectedFilters = {
+  "filter-hospital": new Set(),
+  "filter-experience": new Set(),
+  "filter-department": new Set(),
+  "filter-designation": new Set(),
+  "filter-city": new Set(),
+  "filter-location": new Set(),
+  "filter-qualification": new Set()
+};
+const filterOptionHTML = (option, id) => {
+  const checked = selectedFilters[id]?.has(option.value) || false;
+  return `<button type="button" role="checkbox" aria-checked="${checked}" class="FILTER_OPTION_CLASS${checked ? " selected" : ""}" data-filter="${id}" data-value="${esc(option.value)}"><span class="filter-option-check" aria-hidden="true"></span><span>${esc(option.textContent)}</span></button>`;
+};
+let activeFilterId = null;
+
 let shortlist;
 try { shortlist = new Set(JSON.parse(localStorage.getItem("dip_shortlist") || "[]")); }
 catch { shortlist = new Set(); }
@@ -198,10 +213,6 @@ function listTableHTML(d) {
     const designation = designations[i] || (designations.length === 1 ? designations[0] : "");
     return `<div class="list-simple-entry list-designation-entry">${esc(designation || "—")}</div>`;
   }).join("");
-  const cityRows = Array.from({length:practiceCount}, (_, i) => {
-    const branch = branches[i] || (branches.length === 1 ? branches[0] : {});
-    return `<div class="list-simple-entry">${esc(branch.city || d.city || "—")}</div>`;
-  }).join("");
   const branchRows = Array.from({length:practiceCount}, (_, i) => {
     const branch = branches[i] || (branches.length === 1 ? branches[0] : {});
     const branchName = branch.branch || branch.hospital || "—";
@@ -236,7 +247,6 @@ function listTableHTML(d) {
     <div class="list-cell list-experience" data-label="Experience">${hasExp(d) ? esc(d.expText) : "Not listed"}</div>
     <div class="list-cell list-department" data-label="Department">${departmentRows}</div>
     <div class="list-cell list-designation" data-label="Designation">${designationRows}</div>
-    <div class="list-cell list-city" data-label="City">${cityRows}</div>
     <div class="list-cell list-areas" data-label="Branch">${branchRows}</div>
     <div class="list-cell list-actions" data-label="Shortlist">
       <button class="shortlist-icon${shortlist.has(d.name) ? " on" : ""}" data-act="short" data-id="${d.id}" type="button" aria-label="${shortlist.has(d.name) ? "Remove from" : "Add to"} shortlist" aria-pressed="${shortlist.has(d.name)}">♥</button>
@@ -262,7 +272,7 @@ function cardHTML(d) {
   const ratingText = d.rating != null ? `${esc(d.rating)}${d.reviewCount != null ? ` · ${esc(d.reviewCount)} reviews` : ""}` : "Not provided";
   const feeText = d.consultationFee != null ? esc(d.consultationFee) : "Not provided";
   const availabilityText = d.availability ? esc(d.availability) : "Not listed";
-  return `<article class="doctor-card profile-card"><div class="doctor-card-top"><aside class="doctor-summary"><div class="summary-heading"><div class="doctor-photo">${photo}</div><div class="summary-name"><h2>${esc(d.name)} ${verified}</h2></div></div><div class="doctor-identity-details"><span><small>Designation</small><b>${esc(desigs[0] || "NA")}</b></span><span><small>Department</small><b>${esc(depts[0] || "NA")}</b></span><span><small>Branch Name</small><b>${esc(firstBranch.branch || "NA")}</b></span></div></aside><section class="doctor-card-main"><div class="doctor-card-meta"><div class="summary-detail hospital-contact"><span>${ic("bldg")}<b>${esc(firstHospital)}</b></span></div>${hasExp(d) ? `<div class="summary-fact experience-fact">${ic("cal")}<span>${esc(d.expText)} years experience</span></div>` : ""}<div class="summary-actions">${appointment}<button class="doctor-shortlist${shortlist.has(d.name) ? " on" : ""}" data-act="short" data-id="${d.id}" type="button" aria-pressed="${shortlist.has(d.name)}">${shortlist.has(d.name) ? "♥ Shortlist" : "♡ Shortlist"}</button></div></div><section class="doctor-education"><h3>${ic("cap")}Educational Qualifications</h3><div class="doctor-education-head"><b>Course</b><b>Institution</b><b>Year</b></div><div class="doctor-education-list">${educationRows || `<div class="doctor-education-row"><b>NA</b><i>—</i><em>N/A</em></div>`}</div></section></section></div><section class="doctor-locations"><h3>${ic("pin")}Practice Locations <span>${branches.length}</span></h3><div class="doctor-location-head"><b>Branch Name</b><b>Department</b><b>Designation</b><b>City</b><b>Branch Area</b><b>Profile</b><b>Appointment Contact No.</b></div>${locationRows}</section><div class="source-strip card-source-strip"><span>${ic("link")}Source: <b>${esc(sourceText)}</b></span>${sourceUrl?`<span class="sep"></span><span>${ic("globe")}Website: <a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(new URL(sourceUrl).hostname)} ↗</a></span>`:""}</div></article>`;  return `<article class="doctor-card profile-card"><div class="doctor-card-top"><aside class="doctor-summary"><div class="summary-heading"><div class="doctor-photo">${photo}</div><div class="summary-name"><h2>${esc(d.name)} ${verified}</h2><p>${esc(desigs.join(" · ") || "NA")}</p></div></div><span class="department-pill">${esc(depts[0] || "Doctor")}</span>${extraSpecialties}<div class="summary-rule"></div><div class="summary-fact">${ic("pin")}<span>${esc(cityText || "NA")}</span></div>${hasExp(d) ? `<div class="summary-fact">${ic("cal")}<span>${esc(d.expText)} years experience</span></div>` : ""}<div class="summary-actions">${appointment}<button class="doctor-shortlist${shortlist.has(d.name) ? " on" : ""}" data-act="short" data-id="${d.id}" type="button" aria-pressed="${shortlist.has(d.name)}">${shortlist.has(d.name) ? "♥" : "♡"}</button></div></aside><section class="doctor-education"><h3>${ic("cap")}Education and qualifications</h3><div class="doctor-education-head"><b>Course</b><b>Institution</b><b>Year</b></div><div class="doctor-education-list">${educationRows || `<div class="doctor-education-row"><b>NA</b><i>—</i><em>N/A</em></div>`}</div></section></div><section class="doctor-locations"><h3>${ic("pin")}Practice locations <span>${branches.length}</span></h3><div class="doctor-location-head"><b>Branch / Hospital</b><b>Department</b><b>Designation</b><b>Location</b><b>Appointment contact</b><b>Doctor profile</b></div>${locationRows}</section></article>`;
+  return `<article class="doctor-card profile-card"><div class="doctor-card-top"><aside class="doctor-summary"><div class="summary-heading"><div class="doctor-photo">${photo}</div><div class="summary-name"><h2>${esc(d.name)} ${verified}</h2></div></div><div class="doctor-identity-details"><span><small>Designation</small><b>${esc(desigs[0] || "NA")}</b></span><span><small>Department</small><b>${esc(depts[0] || "NA")}</b></span><span><small>Branch Name</small><b>${esc(firstBranch.branch || "NA")}</b></span></div></aside><section class="doctor-card-main"><div class="doctor-card-meta"><div class="summary-detail hospital-contact"><span>${ic("bldg")}<b>${esc(firstHospital)}</b></span></div>${hasExp(d) ? `<div class="summary-fact experience-fact">${ic("cal")}<span><b>Experience :</b> ${esc(d.expText)} years</span></div>` : ""}<div class="summary-actions">${appointment}<button class="doctor-shortlist${shortlist.has(d.name) ? " on" : ""}" data-act="short" data-id="${d.id}" type="button" aria-pressed="${shortlist.has(d.name)}">${shortlist.has(d.name) ? "♥ Shortlist" : "♡ Shortlist"}</button></div></div><section class="doctor-education"><h3>${ic("cap")}Educational Qualifications</h3><div class="doctor-education-head"><b>Course</b><b>Institution</b><b>Year</b></div><div class="doctor-education-list">${educationRows || `<div class="doctor-education-row"><b>NA</b><i>—</i><em>N/A</em></div>`}</div></section></section></div><section class="doctor-locations"><h3>${ic("pin")}Practice Locations <span>${branches.length}</span></h3><div class="doctor-location-head"><b>Branch Name</b><b>Department</b><b>Designation</b><b>City</b><b>Branch Area</b><b>Profile</b><b>Appointment Contact No.</b></div>${locationRows}</section><div class="source-strip card-source-strip"><span>${ic("link")}Source: <b>${esc(sourceText)}</b></span>${sourceUrl?`<span class="sep"></span><span>${ic("globe")}Website: <a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(new URL(sourceUrl).hostname)} ↗</a></span>`:""}</div></article>`;  return `<article class="doctor-card profile-card"><div class="doctor-card-top"><aside class="doctor-summary"><div class="summary-heading"><div class="doctor-photo">${photo}</div><div class="summary-name"><h2>${esc(d.name)} ${verified}</h2><p>${esc(desigs.join(" · ") || "NA")}</p></div></div><span class="department-pill">${esc(depts[0] || "Doctor")}</span>${extraSpecialties}<div class="summary-rule"></div><div class="summary-fact">${ic("pin")}<span>${esc(cityText || "NA")}</span></div>${hasExp(d) ? `<div class="summary-fact">${ic("cal")}<span>${esc(d.expText)} years experience</span></div>` : ""}<div class="summary-actions">${appointment}<button class="doctor-shortlist${shortlist.has(d.name) ? " on" : ""}" data-act="short" data-id="${d.id}" type="button" aria-pressed="${shortlist.has(d.name)}">${shortlist.has(d.name) ? "♥" : "♡"}</button></div></aside><section class="doctor-education"><h3>${ic("cap")}Education and qualifications</h3><div class="doctor-education-head"><b>Course</b><b>Institution</b><b>Year</b></div><div class="doctor-education-list">${educationRows || `<div class="doctor-education-row"><b>NA</b><i>—</i><em>N/A</em></div>`}</div></section></div><section class="doctor-locations"><h3>${ic("pin")}Practice locations <span>${branches.length}</span></h3><div class="doctor-location-head"><b>Branch / Hospital</b><b>Department</b><b>Designation</b><b>Location</b><b>Appointment contact</b><b>Doctor profile</b></div>${locationRows}</section></article>`;
 }
 function openProfile(d, selectedBranchIndex = -1) {
   const branches = d.branches.length ? d.branches : [{hospital:d.hospital,branch:"",city:"",area:"",url:""}];
@@ -329,7 +339,7 @@ function render() {
     trigger.type = "button";
     trigger.className = "card-filter-trigger";
     trigger.setAttribute("aria-expanded", "false");
-    trigger.textContent = select.options[select.selectedIndex]?.textContent || "All";
+    trigger.textContent = caption;
     const popover = document.createElement("div");
     popover.className = "card-filter-popover";
     popover.hidden = true;
@@ -342,8 +352,8 @@ function render() {
     const options = document.createElement("div");
     options.className = "card-filter-options";
     const refreshOptions = () => {
-      options.innerHTML = [...select.options].map((option, index) =>
-        `<button type="button" class="card-filter-option${option.selected ? " selected" : ""}" data-value="${esc(option.value)}">${esc(option.textContent)}</button>`
+      options.innerHTML = [...select.options].filter(option => option.value).map(option =>
+        filterOptionHTML(option, select.id).replace("FILTER_OPTION_CLASS", "card-filter-option")
       ).join("");
     };
     refreshOptions();
@@ -361,6 +371,7 @@ function render() {
       popover.hidden = !opening;
       trigger.setAttribute("aria-expanded", String(opening));
       if (opening) {
+        activeFilterId = select.id;
         label.classList.add("filter-open");
         search.value = "";
         options.querySelectorAll(".card-filter-option").forEach(option => option.hidden = false);
@@ -374,29 +385,78 @@ function render() {
     options.addEventListener("click", event => {
       const option = event.target.closest(".card-filter-option");
       if (!option) return;
-      select.value = option.dataset.value;
-      trigger.textContent = select.options[select.selectedIndex]?.textContent || "All";
-      popover.hidden = true;
-      trigger.setAttribute("aria-expanded", "false");
-      select.dispatchEvent(new Event("change", { bubbles: true }));
+      event.preventDefault();
+      event.stopPropagation();
+      const values = selectedFilters[select.id];
+      values.has(option.dataset.value) ? values.delete(option.dataset.value) : values.add(option.dataset.value);
+      refreshOptions();
+      trigger.textContent = caption;
+      activeFilterId = select.id;
+      applyFilters();
+      const stillOpen = wrap.querySelector(".card-filter-popover");
+      if (stillOpen) {
+        stillOpen.hidden = false;
+        trigger.setAttribute("aria-expanded", "true");
+        label.classList.add("filter-open");
+      }
     });
     select.addEventListener("change", () => {
-      trigger.textContent = select.options[select.selectedIndex]?.textContent || "All";
+      trigger.textContent = caption;
       refreshOptions();
     });
   });
-  gridhead.innerHTML = isCard ? `<div><b>DOCTOR</b></div><div><b>EDUCATIONAL QUALIFICATIONS</b></div><div><b>DEPARTMENT</b></div><div><b>HOSPITAL</b></div><div><b>EXPERIENCE</b></div><div><b>SHORTLIST</b></div><div><b>PROFILE PAGE</b></div>` : `<div><b>S. NO.</b></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">DOCTOR</button><div class="list-filter-popover list-hospital-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">EDUCATION</button><div class="list-filter-popover list-qualification-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter exp-column-filter" type="button" aria-expanded="false"><span class="exp-heading-label">EXP <small>(IN YRS)</small></span></button><div class="list-filter-popover list-experience-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">DEPARTMENT</button><div class="list-filter-popover list-department-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">DESIGNATION</button><div class="list-filter-popover list-designation-filter" hidden></div></div><div><b>CITY</b></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">BRANCH</button><div class="list-filter-popover list-location-filter" hidden></div></div><div class="shortlist-heading" aria-label="Shortlist"><b>SHORTLIST</b></div>`;
+  gridhead.innerHTML = isCard ? `<div><b>DOCTOR</b></div><div><b>EDUCATIONAL QUALIFICATIONS</b></div><div><b>DEPARTMENT</b></div><div><b>HOSPITAL</b></div><div><b>EXPERIENCE</b></div><div><b>SHORTLIST</b></div><div><b>PROFILE PAGE</b></div>` : `<div><b>S. NO.</b></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">DOCTOR</button><div class="list-filter-popover list-hospital-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">EDUCATION</button><div class="list-filter-popover list-qualification-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter exp-column-filter" type="button" aria-expanded="false"><span class="exp-heading-label">EXP <small>(IN YRS)</small></span></button><div class="list-filter-popover list-experience-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">DEPARTMENT</button><div class="list-filter-popover list-department-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">DESIGNATION</button><div class="list-filter-popover list-designation-filter" hidden></div></div><div class="list-filterable-header"><button class="list-column-filter" type="button" aria-expanded="false">BRANCH</button><div class="list-filter-popover list-location-filter" hidden></div></div><div class="shortlist-heading" aria-label="Shortlist"><b>SHORTLIST</b></div>`;
   if (!isCard) {
     const filterTargets = {"#filter-hospital":".list-hospital-filter","#filter-experience":".list-experience-filter","#filter-department":".list-department-filter","#filter-designation":".list-designation-filter","#filter-location":".list-location-filter","#filter-qualification":".list-qualification-filter"};
     Object.entries(filterTargets).forEach(([selector, target]) => {
       const source = $(selector);
       const popover = gridhead.querySelector(target);
-      popover.innerHTML = `<input class="list-filter-search" type="search" placeholder="Search..." aria-label="Search ${selector.slice(1)} options" autocomplete="off"><div class="list-filter-options">${[...source.options].map(option => `<button type="button" class="list-filter-option${option.selected ? " selected" : ""}" data-filter="${selector.slice(1)}" data-value="${esc(option.value)}">${esc(option.textContent)}</button>`).join("")}</div>`;
+      popover.innerHTML = `<input class="list-filter-search" type="search" placeholder="Search..." aria-label="Search ${selector.slice(1)} options" autocomplete="off"><div class="list-filter-options">${[...source.options].filter(option => option.value).map(option => filterOptionHTML(option, selector.slice(1)).replace("FILTER_OPTION_CLASS", "list-filter-option")).join("")}</div>`;
     });
   }  $("#rows").classList.toggle("card-view", isCard);
   $("#rows").classList.toggle("list-view", !isCard);
   $("#rows").innerHTML = slice.length ? slice.map(isCard ? cardHTML : listTableHTML).join("") : `<div class="none">No doctors match these filters.</div>`;
   renderPager(pages);
+  if (activeFilterId) {
+    const cardSelect = $("#" + activeFilterId);
+    const cardWrap = cardSelect?.closest("label")?.querySelector(".card-filter-wrap");
+    if (cardWrap) {
+      const menu = cardWrap.querySelector(".card-filter-popover");
+      const trigger = cardWrap.querySelector(".card-filter-trigger");
+      menu.hidden = false;
+      trigger.textContent = cardWrap.closest("label")?.childNodes[0]?.textContent?.trim() || trigger.textContent;
+      trigger.setAttribute("aria-expanded", "true");
+      const select = $("#" + activeFilterId);
+      const options = menu.querySelector(".card-filter-options");
+      if (select && options) {
+        options.innerHTML = [...select.options].filter(item => item.value).map(item =>
+          filterOptionHTML(item, activeFilterId).replace("FILTER_OPTION_CLASS", "card-filter-option")
+        ).join("");
+      }
+      cardWrap.closest("label")?.classList.add("filter-open");
+    } else {
+      const map = {
+        "filter-hospital":".list-hospital-filter",
+        "filter-experience":".list-experience-filter",
+        "filter-department":".list-department-filter",
+        "filter-designation":".list-designation-filter",
+        "filter-location":".list-location-filter",
+        "filter-qualification":".list-qualification-filter"
+      };
+      const menu = map[activeFilterId] && $("#gridhead").querySelector(map[activeFilterId]);
+      if (menu) {
+        menu.hidden = false;
+        menu.closest(".list-filterable-header")?.querySelector(".list-column-filter")?.setAttribute("aria-expanded", "true");
+        const select = $("#" + activeFilterId);
+        const options = menu.querySelector(".list-filter-options");
+        if (select && options) {
+          options.innerHTML = [...select.options].filter(item => item.value).map(item =>
+            filterOptionHTML(item, activeFilterId).replace("FILTER_OPTION_CLASS", "list-filter-option")
+          ).join("");
+        }
+      }
+    }
+  }
 }
 function renderPager(pages) {
   const p = $("#pager"); if (pages <= 1) { p.innerHTML = ""; return; }
@@ -428,26 +488,34 @@ function setupFilters() {
 }
 function applyFilters() {
   const nameQuery = $("#search-name").value.trim().toLowerCase();
-  const hospital = $("#filter-hospital").value;
-  const experience = $("#filter-experience").value;
-  const department = $("#filter-department").value;
-  const designation = $("#filter-designation").value;
-  const city = $("#filter-city").value;
-  const location = $("#filter-location").value;
-  const qualification = $("#filter-qualification").value;
+  const hospital = selectedFilters["filter-hospital"];
+  const experience = selectedFilters["filter-experience"];
+  const department = selectedFilters["filter-department"];
+  const designation = selectedFilters["filter-designation"];
+  const city = selectedFilters["filter-city"];
+  const location = selectedFilters["filter-location"];
+  const qualification = selectedFilters["filter-qualification"];
   view = DOCS.filter(d => {
     const branches = d.branches || [];
     const branchRecords = branches.length ? branches : [{hospital:d.hospital,city:d.city,state:d.state}];
     const nameMatch = !nameQuery || d.name.toLowerCase().includes(nameQuery);
-    const hospitalMatch = !hospital || branchRecords.some(b => (b.hospital || d.hospital) === hospital);
-    const departmentMatch = !department || lines(d.dept).includes(department);
-    const designationMatch = !designation || lines(d.desig).includes(designation);
-    const cityMatch = !city || branchRecords.some(b => b.city === city);
-    const locationMatch = !location || branchRecords.some(b => [b.branch, b.area, b.city, b.state].filter(Boolean).join(" · ") === location);
-    const qualificationMatch = !qualification || (d.education || []).some(e => parseEdu(e).qual === qualification);
+    const hospitalMatch = !hospital.size || branchRecords.some(b => hospital.has(b.hospital || d.hospital));
+    const departmentMatch = !department.size || lines(d.dept).some(value => department.has(value));
+    const designationMatch = !designation.size || lines(d.desig).some(value => designation.has(value));
+    const cityMatch = !city.size || branchRecords.some(b => city.has(b.city));
+    const locationMatch = !location.size || branchRecords.some(b => location.has([b.branch, b.area, b.city, b.state].filter(Boolean).join(" · ")));
+    const qualificationMatch = !qualification.size || (d.education || []).some(e => qualification.has(parseEdu(e).qual));
     const parsedYears = Number(d.exp ?? parseFloat(d.expText));
     const years = Number.isFinite(parsedYears) ? parsedYears : null;
-    const experienceMatch = !experience || (years != null && experience === "0to5" && years >= 0 && years <= 5) || (years != null && experience === "6to10" && years > 5 && years <= 10) || (years != null && experience === "11to15" && years > 10 && years <= 15) || (years != null && experience === "16to20" && years > 15 && years <= 20) || (years != null && experience === "21to25" && years > 20 && years <= 25) || (years != null && experience === "26to30" && years > 25 && years <= 30) || (years != null && experience === "over30" && years > 30);
+    const experienceMatch = !experience.size || (years != null && (
+      experience.has("0to5") && years >= 0 && years <= 5 ||
+      experience.has("6to10") && years > 5 && years <= 10 ||
+      experience.has("11to15") && years > 10 && years <= 15 ||
+      experience.has("16to20") && years > 15 && years <= 20 ||
+      experience.has("21to25") && years > 20 && years <= 25 ||
+      experience.has("26to30") && years > 25 && years <= 30 ||
+      experience.has("over30") && years > 30
+    ));
     return nameMatch && hospitalMatch && experienceMatch && departmentMatch && designationMatch && cityMatch && locationMatch && qualificationMatch;
   });
   const sort = $("#sort-by").value;
@@ -473,6 +541,7 @@ document.addEventListener("click", e => {
     button.setAttribute("aria-expanded", "false");
     button.closest("label")?.classList.remove("filter-open");
   });
+  if (!e.target.closest("#gridhead")) activeFilterId = null;
 });
 $("#gridhead").addEventListener("input", e => {
   const search = e.target.closest(".list-filter-search");
@@ -485,8 +554,31 @@ $("#gridhead").addEventListener("input", e => {
 $("#gridhead").addEventListener("click", e => {
   const option = e.target.closest(".list-filter-option");
   if (option) {
-    const select = $("#" + option.dataset.filter);
-    if (select) { select.value = option.dataset.value; select.dispatchEvent(new Event("change", { bubbles: true })); }
+    e.preventDefault();
+    e.stopPropagation();
+    const values = selectedFilters[option.dataset.filter];
+    if (values) {
+      values.has(option.dataset.value) ? values.delete(option.dataset.value) : values.add(option.dataset.value);
+      const select = $("#" + option.dataset.filter);
+      const popover = option.closest(".list-filter-popover");
+      const target = popover?.querySelector(".list-filter-options");
+      if (target && select) {
+        activeFilterId = select.id;
+        applyFilters();
+        const stillOpen = $("#gridhead").querySelector(".list-" + ({
+          "filter-hospital":"hospital",
+          "filter-experience":"experience",
+          "filter-department":"department",
+          "filter-designation":"designation",
+          "filter-location":"location",
+          "filter-qualification":"qualification"
+        }[select.id]) + "-filter");
+        if (stillOpen) {
+          stillOpen.hidden = false;
+          stillOpen.closest(".list-filterable-header")?.querySelector(".list-column-filter")?.setAttribute("aria-expanded", "true");
+        }
+      }
+    }
     return;
   }
   const heading = e.target.closest(".list-column-filter");
@@ -498,9 +590,21 @@ $("#gridhead").addEventListener("click", e => {
     $("#gridhead").querySelectorAll(".list-column-filter").forEach(button => button.setAttribute("aria-expanded", "false"));
     popover.hidden = !opening;
     heading.setAttribute("aria-expanded", String(opening));
+    activeFilterId = opening ? ({
+      "list-hospital-filter":"filter-hospital",
+      "list-experience-filter":"filter-experience",
+      "list-department-filter":"filter-department",
+      "list-designation-filter":"filter-designation",
+      "list-location-filter":"filter-location",
+      "list-qualification-filter":"filter-qualification"
+    }[popover.classList[1]] || null) : null;
     return;
   }
-  if (!e.target.closest(".list-filter-popover")) $("#gridhead").querySelectorAll(".list-filter-popover").forEach(menu => menu.hidden = true);
+  if (!e.target.closest(".list-filter-popover") && !e.target.closest(".list-column-filter")) {
+    $("#gridhead").querySelectorAll(".list-filter-popover").forEach(menu => menu.hidden = true);
+    $("#gridhead").querySelectorAll(".list-column-filter").forEach(button => button.setAttribute("aria-expanded", "false"));
+    activeFilterId = null;
+  }
 });
 $("#search-form").addEventListener("submit",e=>{e.preventDefault();applyFilters();});
 $("#search-name").addEventListener("input",applyFilters);
