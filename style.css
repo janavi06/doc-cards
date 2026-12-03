@@ -5497,6 +5497,7 @@ body[data-view="list"] #card-controls-slot .filters-panel select {
     grid-template-columns: 46px minmax(140px, 1fr) minmax(200px, 1.4fr) 54px minmax(110px, .85fr) minmax(125px, .95fr) minmax(78px, .6fr) minmax(100px, .75fr) 90px !important;
   }
 }
+
 @media (max-width: 900px) {
   #rows.list-view .list-city { grid-column: 1 / -1; }
 }
@@ -5951,3 +5952,804 @@ body[data-view="list"] #rows.list-view {
   }
 }
 
+
+
+/* Requested finishing touches: clearer search prompt, shortlist states and experience typography. */
+#toolbar-search-slot input#search-name::placeholder {
+  color: #78847a;
+  opacity: 1;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta .doctor-shortlist {
+  gap: 7px;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta .doctor-shortlist .shortlist-heart {
+  display: inline-block;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 500;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta .doctor-shortlist > span:last-child {
+  font-size: 12px;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta .doctor-shortlist:not(.on) .shortlist-heart,
+#rows.list-view .list-actions .shortlist-icon:not(.on) {
+  color: #8b958d !important;
+}
+#rows.card-view .doctor-card.profile-card .doctor-card-meta .doctor-shortlist.on .shortlist-heart,
+#rows.list-view .list-actions .shortlist-icon.on {
+  color: #D9385A !important;
+}
+#gridhead.list-head .list-column-filter .exp-heading-label small {
+  font-size: 9px !important;
+  font-weight: 500 !important;
+  opacity: .9;
+}
+
+/* Compact, consistently aligned list rows. */
+@media (min-width: 901px) {
+  #rows.list-view .list-doctor {
+    align-items: center !important;
+  }
+  #rows.list-view .list-cell {
+    align-self: stretch;
+    justify-content: center !important;
+    padding: 8px 9px !important;
+    line-height: 1.28 !important;
+  }
+  #rows.list-view .list-name {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center !important;
+    gap: 5px;
+    padding-left: 10px !important;
+  }
+  #rows.list-view .list-doctor-identity {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    width: 100%;
+  }
+  #rows.list-view .list-photo {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 36px;
+  }
+  #rows.list-view .list-doctor-hospital {
+    min-width: 0;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+  #rows.list-view .list-doctor-copy {
+    min-width: 0;
+    width: 100%;
+  }
+  #rows.list-view .list-doctor-copy b {
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+  }
+  #rows.list-view .list-name-source-meta {
+    gap: 2px !important;
+    margin-top: 3px !important;
+    font-size: 9px !important;
+    line-height: 1.15 !important;
+  }
+  #rows.list-view .list-name-source-meta .list-name-source-origin,
+  #rows.list-view .list-name-website a {
+    font-size: 9px !important;
+    line-height: 1.15 !important;
+  }
+  #rows.list-view .list-education {
+    gap: 3px !important;
+  }
+  #rows.list-view .list-qualification-line {
+    font-size: 11px !important;
+    line-height: 1.22 !important;
+  }
+  #rows.list-view .list-simple-entry {
+    min-height: 0 !important;
+    padding: 3px 0 !important;
+    font-size: 10.5px !important;
+    line-height: 1.2 !important;
+  }
+  #rows.list-view .list-branch-entry {
+    gap: 2px !important;
+  }
+  #rows.list-view .list-branch-entry .profile-link {
+    font-size: 9px !important;
+    line-height: 1.15 !important;
+  }
+  #rows.list-view .list-experience {
+    font-size: 11px !important;
+  }
+  #rows.list-view .list-actions .shortlist-icon {
+    min-width: 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+  }
+}
+
+
+/* List view: tighter row rhythm and consistent vertical alignment. */
+@media (min-width: 901px) {
+  #rows.list-view .list-doctor {
+    align-items: center !important;
+    min-height: 0 !important;
+  }
+
+  #rows.list-view .list-cell {
+    align-self: center !important;
+    justify-content: center !important;
+    min-height: 0 !important;
+    padding: 5px 8px !important;
+    line-height: 1.18 !important;
+    box-sizing: border-box;
+  }
+
+  #rows.list-view .list-serial,
+  #rows.list-view .list-experience,
+  #rows.list-view .list-actions {
+    align-items: center !important;
+    justify-content: center !important;
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    text-align: center !important;
+  }
+
+  #rows.list-view .list-name {
+    gap: 3px !important;
+    padding: 5px 8px !important;
+  }
+
+  #rows.list-view .list-doctor-identity {
+    align-items: center !important;
+    gap: 6px !important;
+  }
+
+  #rows.list-view .list-photo {
+    width: 32px !important;
+    height: 34px !important;
+    flex-basis: 32px !important;
+  }
+
+  #rows.list-view .list-doctor-copy > b {
+    font-size: 11.5px !important;
+    line-height: 1.16 !important;
+  }
+
+  #rows.list-view .list-name-source-meta {
+    margin-top: 2px !important;
+    gap: 1px !important;
+    line-height: 1.08 !important;
+  }
+
+  #rows.list-view .list-name-source-meta *,
+  #rows.list-view .list-name-website a {
+    font-size: 8.5px !important;
+    line-height: 1.08 !important;
+  }
+
+  #rows.list-view .list-education {
+    gap: 0 !important;
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+  }
+
+  #rows.list-view .list-qualification-entry {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 30px !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 2px 0 !important;
+    line-height: 1.12 !important;
+  }
+
+  #rows.list-view .list-qualification-entry:first-child {
+    padding-top: 0 !important;
+  }
+
+  #rows.list-view .list-qualification-entry:last-child {
+    padding-bottom: 0 !important;
+  }
+
+  #rows.list-view .list-qualification-main b {
+    font-size: 10px !important;
+    line-height: 1.12 !important;
+  }
+
+  #rows.list-view .list-qualification-institution,
+  #rows.list-view .list-qualification-year {
+    font-size: 9px !important;
+    line-height: 1.12 !important;
+  }
+
+  #rows.list-view .list-simple-entry,
+  #rows.list-view .list-branch-entry,
+  #rows.list-view .list-designation-entry {
+    min-height: 0 !important;
+    padding: 2px 0 !important;
+    gap: 2px !important;
+    font-size: 10px !important;
+    line-height: 1.14 !important;
+  }
+
+  #rows.list-view .list-branch-name,
+  #rows.list-view .list-designation-entry {
+    font-size: 10px !important;
+    line-height: 1.14 !important;
+  }
+
+  #rows.list-view .list-branch-entry .profile-link {
+    font-size: 8.5px !important;
+    line-height: 1.1 !important;
+  }
+
+  #rows.list-view .list-actions .shortlist-icon {
+    width: 28px !important;
+    min-width: 28px !important;
+    height: 28px !important;
+  }
+}
+
+/* ============================================================
+   List view — final desktop grid alignment and readable typography
+   ============================================================ */
+@media (min-width: 901px) {
+  .gridhead.list-head,
+  #rows.list-view .list-doctor {
+    --list-columns: 48px minmax(190px, 1.25fr) minmax(300px, 1.8fr) 70px minmax(175px, 1.05fr) minmax(205px, 1.2fr) minmax(170px, 1fr) 64px;
+    grid-template-columns: var(--list-columns) !important;
+    width: 100%;
+  }
+
+  .gridhead.list-head {
+    min-height: 54px !important;
+    align-items: stretch !important;
+  }
+  .gridhead.list-head > div,
+  .gridhead.list-head .list-filterable-header,
+  .gridhead.list-head .shortlist-heading {
+    min-width: 0 !important;
+    display: flex;
+    align-items: center !important;
+    justify-content: flex-start;
+    padding: 10px 12px !important;
+    white-space: nowrap;
+  }
+  .gridhead.list-head > div:first-child,
+  .gridhead.list-head .shortlist-heading {
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  .gridhead.list-head .list-column-filter {
+    width: 100%;
+    min-width: 0;
+    justify-content: space-between !important;
+    font-size: 12px !important;
+    letter-spacing: .025em;
+  }
+
+  #rows.list-view .list-doctor {
+    min-height: 112px !important;
+    display: grid !important;
+    align-items: stretch !important;
+    border-bottom: 1px solid #DDE5DE !important;
+    background: #fff;
+  }
+  #rows.list-view .list-doctor:nth-child(even) {
+    background: #FBFCFB;
+  }
+  #rows.list-view .list-cell {
+    min-width: 0 !important;
+    min-height: 100% !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center !important;
+    align-items: stretch;
+    padding: 12px 12px !important;
+    border-right: 1px solid #E8EDE8;
+    color: #26372C;
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+    overflow-wrap: anywhere;
+  }
+  #rows.list-view .list-serial,
+  #rows.list-view .list-experience,
+  #rows.list-view .list-actions {
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    white-space: nowrap;
+  }
+  #rows.list-view .list-serial,
+  #rows.list-view .list-experience {
+    font-size: 13px !important;
+    font-weight: 600;
+  }
+
+  #rows.list-view .list-name {
+    gap: 9px !important;
+    padding: 12px 12px !important;
+  }
+  #rows.list-view .list-doctor-identity {
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    width: 100%;
+  }
+  #rows.list-view .list-photo {
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    height: 44px !important;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  #rows.list-view .list-doctor-hospital {
+    min-width: 0;
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+  }
+  #rows.list-view .list-doctor-copy,
+  #rows.list-view .list-doctor-copy > b {
+    min-width: 0;
+    width: 100%;
+  }
+  #rows.list-view .list-doctor-copy > b {
+    display: block;
+    color: #1B3025;
+    font-size: 13.5px !important;
+    line-height: 1.3 !important;
+    font-weight: 700 !important;
+  }
+  #rows.list-view .list-name-source-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px !important;
+    margin-top: 4px !important;
+    font-size: 10.5px !important;
+    line-height: 1.25 !important;
+  }
+  #rows.list-view .list-name-source-meta *,
+  #rows.list-view .list-name-website a {
+    font-size: 10.5px !important;
+    line-height: 1.25 !important;
+  }
+
+  #rows.list-view .list-education {
+    gap: 0 !important;
+    padding: 8px 12px !important;
+  }
+  #rows.list-view .list-qualification-entry {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) 56px !important;
+    align-items: center !important;
+    gap: 9px !important;
+    min-width: 0;
+    padding: 7px 0 !important;
+    border-bottom: 1px solid #E9EEEA;
+    line-height: 1.3 !important;
+  }
+  #rows.list-view .list-qualification-entry:last-child {
+    border-bottom: 0;
+  }
+  #rows.list-view .list-qualification-main,
+  #rows.list-view .list-qualification-institution,
+  #rows.list-view .list-qualification-year {
+    min-width: 0;
+  }
+  #rows.list-view .list-qualification-main b {
+    display: block;
+    font-size: 12.5px !important;
+    line-height: 1.3 !important;
+    font-weight: 600 !important;
+    overflow-wrap: anywhere;
+  }
+  #rows.list-view .list-qualification-institution {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+  }
+  #rows.list-view .list-qualification-year {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+    text-align: center;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+  }
+
+  #rows.list-view .list-simple-entry,
+  #rows.list-view .list-designation-entry,
+  #rows.list-view .list-branch-entry {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0 !important;
+    padding: 7px 0 !important;
+    border-bottom: 1px solid #E9EEEA;
+    font-size: 12.5px !important;
+    line-height: 1.3 !important;
+    overflow-wrap: anywhere;
+  }
+  #rows.list-view .list-simple-entry:last-child,
+  #rows.list-view .list-branch-entry:last-child {
+    border-bottom: 0;
+  }
+  #rows.list-view .list-branch-entry {
+    gap: 4px !important;
+  }
+  #rows.list-view .list-branch-name,
+  #rows.list-view .list-designation-entry {
+    font-size: 12.5px !important;
+    line-height: 1.3 !important;
+  }
+  #rows.list-view .list-branch-entry .profile-link {
+    align-self: flex-start;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+  }
+  #rows.list-view .list-actions .shortlist-icon {
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    font-size: 23px !important;
+    line-height: 1 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+}
+
+@media (max-width: 1180px) and (min-width: 901px) {
+  .gridhead.list-head,
+  #rows.list-view .list-doctor {
+    --list-columns: 42px minmax(165px, 1.2fr) minmax(250px, 1.7fr) 62px minmax(145px, 1fr) minmax(165px, 1.1fr) minmax(135px, .9fr) 54px;
+    grid-template-columns: var(--list-columns) !important;
+  }
+  #rows.list-view .list-cell { padding-left: 8px !important; padding-right: 8px !important; }
+  #rows.list-view .list-qualification-entry { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) 48px !important; gap: 5px !important; }
+}
+
+/* Keep the list header and every doctor row on one shared, fluid grid. */
+@media (min-width: 901px) {
+  body[data-view="list"] #gridhead.list-head,
+  body[data-view="list"] #rows.list-view {
+    width: min(calc(100% - 32px), 1760px) !important;
+    max-width: 1760px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  body[data-view="list"] #gridhead.list-head,
+  body[data-view="list"] #rows.list-view .list-doctor {
+    --list-columns: minmax(38px, .42fr) minmax(0, 2.45fr) minmax(0, 3.35fr) minmax(55px, .62fr) minmax(0, 1.85fr) minmax(0, 2.15fr) minmax(0, 1.8fr) minmax(48px, .48fr);
+    grid-template-columns: var(--list-columns) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  body[data-view="list"] #gridhead.list-head > div,
+  body[data-view="list"] #rows.list-view .list-cell {
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  body[data-view="list"] #rows.list-view .list-doctor {
+    grid-auto-rows: 1fr;
+    align-items: stretch !important;
+  }
+
+  body[data-view="list"] #rows.list-view .list-department,
+  body[data-view="list"] #rows.list-view .list-designation,
+  body[data-view="list"] #rows.list-view .list-areas {
+    display: grid !important;
+    grid-auto-rows: 1fr;
+    align-content: stretch;
+  }
+
+  body[data-view="list"] #rows.list-view .list-simple-entry,
+  body[data-view="list"] #rows.list-view .list-branch-entry {
+    min-height: 34px !important;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+}
+
+
+/* ============================================================
+   Final list-grid alignment correction
+   - Wider table canvas with equal left/right expansion
+   - One shared column definition for header and every row
+   - Dedicated width for the Shortlist heading and heart
+   - Branch and View Profile stay on the same line
+   ============================================================ */
+@media (min-width: 901px) {
+  body[data-view="list"] #gridhead.list-head,
+  body[data-view="list"] #rows.list-view {
+    width: min(calc(100vw - 40px), 1840px) !important;
+    max-width: 1840px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  body[data-view="list"] #gridhead.list-head,
+  body[data-view="list"] #rows.list-view .list-doctor {
+    --list-columns:
+      minmax(48px, 0.42fr)
+      minmax(205px, 1.9fr)
+      minmax(260px, 2.55fr)
+      minmax(82px, 0.72fr)
+      minmax(150px, 1.35fr)
+      minmax(175px, 1.55fr)
+      minmax(190px, 1.65fr)
+      minmax(96px, 0.82fr);
+    grid-template-columns: var(--list-columns) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Keep each heading inside and visually centered over its own column. */
+  body[data-view="list"] #gridhead.list-head {
+    display: grid !important;
+    align-items: stretch !important;
+    min-height: 58px !important;
+  }
+
+  body[data-view="list"] #gridhead.list-head > div,
+  body[data-view="list"] #gridhead.list-head .list-filterable-header,
+  body[data-view="list"] #gridhead.list-head .shortlist-heading {
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 9px 8px !important;
+  }
+
+  body[data-view="list"] #gridhead.list-head .list-column-filter {
+    width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    text-align: center !important;
+    white-space: normal !important;
+    line-height: 1.2 !important;
+  }
+
+  body[data-view="list"] #gridhead.list-head .shortlist-heading {
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    white-space: nowrap !important;
+  }
+
+  body[data-view="list"] #gridhead.list-head .shortlist-heading b {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    font-size: 11px !important;
+    letter-spacing: 0.015em !important;
+  }
+
+  /* Header and body cells use the same centered vertical rhythm. */
+  body[data-view="list"] #rows.list-view .list-doctor {
+    align-items: stretch !important;
+  }
+
+  body[data-view="list"] #rows.list-view .list-cell {
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  body[data-view="list"] #rows.list-view .list-branch-entry {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+  }
+
+  body[data-view="list"] #rows.list-view .list-branch-name {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  body[data-view="list"] #rows.list-view .list-branch-entry .profile-link {
+    flex: 0 0 auto !important;
+    align-self: center !important;
+    margin-left: auto !important;
+    white-space: nowrap !important;
+    font-size: 10.5px !important;
+  }
+
+  body[data-view="list"] #rows.list-view .list-actions {
+    align-items: center !important;
+    justify-content: center !important;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+  }
+}
+
+@media (max-width: 1180px) and (min-width: 901px) {
+  body[data-view="list"] #gridhead.list-head,
+  body[data-view="list"] #rows.list-view .list-doctor {
+    --list-columns:
+      42px
+      minmax(175px, 1.65fr)
+      minmax(220px, 2.25fr)
+      72px
+      minmax(130px, 1.2fr)
+      minmax(150px, 1.35fr)
+      minmax(165px, 1.5fr)
+      86px;
+    grid-template-columns: var(--list-columns) !important;
+  }
+}
+
+@media (max-width: 900px) {
+  body[data-view="list"] #rows.list-view .list-branch-entry {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+
+  body[data-view="list"] #rows.list-view .list-branch-entry .profile-link {
+    flex: 0 0 auto !important;
+    align-self: center !important;
+    white-space: nowrap !important;
+  }
+}
+
+
+/* Final refinement from the latest screenshot:
+   align the full header strip with the actual row grid, sharpen doctor names,
+   and reclaim width from Experience and Branch. */
+@media (min-width: 901px) {
+  body[data-view="list"] #gridhead.list-head {
+    /* Rows extend beyond the content column in the current layout;
+       expand the header by the same amount so its tracks sit over the cells. */
+    width: calc(100% + 146px) !important;
+    max-width: none !important;
+    margin-left: -73px !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+    min-height: 62px !important;
+  }
+
+  body[data-view="list"] #gridhead.list-head,
+  body[data-view="list"] #rows.list-view .list-doctor {
+    --list-columns:
+      minmax(48px, 0.42fr)
+      minmax(205px, 2.05fr)
+      minmax(260px, 2.65fr)
+      minmax(64px, 0.58fr)
+      minmax(150px, 1.42fr)
+      minmax(175px, 1.62fr)
+      minmax(155px, 1.38fr)
+      minmax(96px, 0.82fr);
+    grid-template-columns: var(--list-columns) !important;
+  }
+
+  /* Use a crisp sans-serif face and remove the soft display-serif rendering. */
+  body[data-view="list"] #rows.list-view .list-doctor-copy > b {
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    letter-spacing: -0.01em !important;
+    color: #17251c !important;
+    -webkit-font-smoothing: antialiased !important;
+    text-rendering: geometricPrecision !important;
+    filter: none !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+  }
+
+  body[data-view="list"] #gridhead.list-head .list-column-filter {
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.015em !important;
+  }
+
+  body[data-view="list"] #gridhead.list-head .exp-heading-label {
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 1180px) and (min-width: 901px) {
+  body[data-view="list"] #gridhead.list-head,
+  body[data-view="list"] #rows.list-view .list-doctor {
+    --list-columns:
+      42px
+      minmax(175px, 1.7fr)
+      minmax(220px, 2.3fr)
+      58px
+      minmax(130px, 1.25fr)
+      minmax(150px, 1.4fr)
+      minmax(135px, 1.25fr)
+      86px;
+    grid-template-columns: var(--list-columns) !important;
+  }
+}
+
+
+/* ============================================================
+   Definitive list-view column alignment
+   The header and every doctor row share the exact same width,
+   horizontal origin, and eight grid tracks. This removes the
+   previous header-only +146px expansion / -73px offset.
+   ============================================================ */
+@media (min-width: 901px) {
+  body[data-view="list"] #gridhead.list-head,
+  body[data-view="list"] #rows.list-view {
+    width: min(calc(100vw - 40px), 1840px) !important;
+    max-width: min(calc(100vw - 40px), 1840px) !important;
+    position: relative !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  body[data-view="list"] #gridhead.list-head,
+  body[data-view="list"] #rows.list-view .list-doctor {
+    --list-columns:
+      minmax(48px, 0.42fr)
+      minmax(205px, 2.05fr)
+      minmax(260px, 2.65fr)
+      minmax(64px, 0.58fr)
+      minmax(150px, 1.42fr)
+      minmax(175px, 1.62fr)
+      minmax(155px, 1.38fr)
+      minmax(96px, 0.82fr);
+    grid-template-columns: var(--list-columns) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  body[data-view="list"] #gridhead.list-head {
+    display: grid !important;
+    align-items: stretch !important;
+  }
+
+  body[data-view="list"] #gridhead.list-head > div,
+  body[data-view="list"] #gridhead.list-head .list-filterable-header,
+  body[data-view="list"] #gridhead.list-head .shortlist-heading,
+  body[data-view="list"] #rows.list-view .list-cell {
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
+
+
+/* ============================================================
+   List-view heading alignment fix
+   Cause: the header's `width: 100%` (from the earlier grid rule)
+   resolved against the narrower page container (~1360px) while
+   #rows is sized with min(100vw - 40px, 1840px), so the header's
+   eight tracks were narrower than the rows' eight tracks.
+   Fix: give the header exactly the same width as #rows. Both are
+   already centred with left:50% + translateX(-50%), and both use
+   the same --list-columns, so every heading now sits directly
+   above its own column.
+   ============================================================ */
+@media (min-width: 901px) {
+  html body[data-view="list"] #gridhead.list-head {
+    width: min(calc(100vw - 40px), 1840px) !important;
+    max-width: min(calc(100vw - 40px), 1840px) !important;
+    min-width: 0 !important;
+  }
+}

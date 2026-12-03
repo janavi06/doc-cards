@@ -256,7 +256,7 @@ function listTableHTML(d) {
     <div class="list-cell list-designation" data-label="Designation">${designationRows}</div>
     <div class="list-cell list-areas" data-label="Branch">${branchRows}</div>
     <div class="list-cell list-actions" data-label="Shortlist">
-      <button class="shortlist-icon${shortlist.has(d.name) ? " on" : ""}" data-act="short" data-id="${d.id}" type="button" aria-label="${shortlist.has(d.name) ? "Remove from" : "Add to"} shortlist" aria-pressed="${shortlist.has(d.name)}">♥</button>
+      <button class="shortlist-icon${shortlist.has(d.name) ? " on" : ""}" data-act="short" data-id="${d.id}" type="button" aria-label="${shortlist.has(d.name) ? "Remove from" : "Add to"} shortlist" aria-pressed="${shortlist.has(d.name)}">${shortlist.has(d.name) ? "♥" : "♡"}</button>
     </div>
   </article>`;
 }
@@ -279,7 +279,7 @@ function cardHTML(d) {
   const ratingText = d.rating != null ? `${esc(d.rating)}${d.reviewCount != null ? ` · ${esc(d.reviewCount)} reviews` : ""}` : "Not provided";
   const feeText = d.consultationFee != null ? esc(d.consultationFee) : "Not provided";
   const availabilityText = d.availability ? esc(d.availability) : "Not listed";
-  return `<article class="doctor-card profile-card"><div class="doctor-card-top"><aside class="doctor-summary"><div class="summary-heading"><div class="doctor-photo">${photo}</div><div class="summary-name"><h2>${esc(d.name)} ${verified}</h2></div></div><div class="doctor-identity-details"><span><small>Designation</small><b>${esc(desigs[0] || "NA")}</b></span><span><small>Department</small><b>${esc(depts[0] || "NA")}</b></span><span><small>Branch Name</small><b>${esc(firstBranch.branch || "NA")}</b></span></div></aside><section class="doctor-card-main"><div class="doctor-card-meta"><div class="summary-detail hospital-contact"><span>${ic("bldg")}<b>${esc(firstHospital)}</b></span></div>${hasExp(d) ? `<div class="summary-fact experience-fact">${ic("cal")}<span><b>Experience :</b> ${esc(d.expText)} years</span></div>` : ""}<div class="summary-actions">${appointment}<button class="doctor-shortlist${shortlist.has(d.name) ? " on" : ""}" data-act="short" data-id="${d.id}" type="button" aria-pressed="${shortlist.has(d.name)}">${shortlist.has(d.name) ? "♥ Shortlist" : "♡ Shortlist"}</button></div></div><section class="doctor-education"><h3>${ic("cap")}Educational Qualifications</h3><div class="doctor-education-head"><b>Course</b><b>Institution</b><b>Year</b></div><div class="doctor-education-list">${educationRows || `<div class="doctor-education-row"><b>NA</b><i>—</i><em>N/A</em></div>`}</div></section></section></div><section class="doctor-locations"><h3>${ic("pin")}Practice Locations <span>${branches.length}</span></h3><div class="doctor-location-head"><b>Branch Name</b><b>Department</b><b>Designation</b><b>City</b><b>Branch Area</b><b>Profile</b><b>Appointment Contact No.</b></div>${locationRows}</section><div class="source-strip card-source-strip"><span>${ic("link")}Source: <b>${esc(sourceText)}</b></span>${sourceUrl?`<span class="sep"></span><span>${ic("globe")}Website: <a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(new URL(sourceUrl).hostname)} ↗</a></span>`:""}</div></article>`;  return `<article class="doctor-card profile-card"><div class="doctor-card-top"><aside class="doctor-summary"><div class="summary-heading"><div class="doctor-photo">${photo}</div><div class="summary-name"><h2>${esc(d.name)} ${verified}</h2><p>${esc(desigs.join(" · ") || "NA")}</p></div></div><span class="department-pill">${esc(depts[0] || "Doctor")}</span>${extraSpecialties}<div class="summary-rule"></div><div class="summary-fact">${ic("pin")}<span>${esc(cityText || "NA")}</span></div>${hasExp(d) ? `<div class="summary-fact">${ic("cal")}<span>${esc(d.expText)} years experience</span></div>` : ""}<div class="summary-actions">${appointment}<button class="doctor-shortlist${shortlist.has(d.name) ? " on" : ""}" data-act="short" data-id="${d.id}" type="button" aria-pressed="${shortlist.has(d.name)}">${shortlist.has(d.name) ? "♥" : "♡"}</button></div></aside><section class="doctor-education"><h3>${ic("cap")}Education and qualifications</h3><div class="doctor-education-head"><b>Course</b><b>Institution</b><b>Year</b></div><div class="doctor-education-list">${educationRows || `<div class="doctor-education-row"><b>NA</b><i>—</i><em>N/A</em></div>`}</div></section></div><section class="doctor-locations"><h3>${ic("pin")}Practice locations <span>${branches.length}</span></h3><div class="doctor-location-head"><b>Branch / Hospital</b><b>Department</b><b>Designation</b><b>Location</b><b>Appointment contact</b><b>Doctor profile</b></div>${locationRows}</section></article>`;
+  return `<article class="doctor-card profile-card"><div class="doctor-card-top"><aside class="doctor-summary"><div class="summary-heading"><div class="doctor-photo">${photo}</div><div class="summary-name"><h2>${esc(d.name)} ${verified}</h2></div></div><div class="doctor-identity-details"><span><small>Designation</small><b>${esc(desigs[0] || "NA")}</b></span><span><small>Department</small><b>${esc(depts[0] || "NA")}</b></span><span><small>Branch Name</small><b>${esc(firstBranch.branch || "NA")}</b></span></div></aside><section class="doctor-card-main"><div class="doctor-card-meta"><div class="summary-detail hospital-contact"><span>${ic("bldg")}<b>${esc(firstHospital)}</b></span></div>${hasExp(d) ? `<div class="summary-fact experience-fact">${ic("cal")}<span><b>Experience :</b> ${esc(d.expText)} Years</span></div>` : ""}<div class="summary-actions">${appointment}<button class="doctor-shortlist${shortlist.has(d.name) ? " on" : ""}" data-act="short" data-id="${d.id}" type="button" aria-pressed="${shortlist.has(d.name)}"><span class="shortlist-heart">${shortlist.has(d.name) ? "♥" : "♡"}</span><span>Shortlist</span></button></div></div><section class="doctor-education"><h3>${ic("cap")}Educational Qualifications</h3><div class="doctor-education-head"><b>Course</b><b>Institution</b><b>Year</b></div><div class="doctor-education-list">${educationRows || `<div class="doctor-education-row"><b>NA</b><i>—</i><em>N/A</em></div>`}</div></section></section></div><section class="doctor-locations"><h3>${ic("pin")}Practice Locations <span>${branches.length}</span></h3><div class="doctor-location-head"><b>Branch Name</b><b>Department</b><b>Designation</b><b>City</b><b>Branch Area</b><b>Profile</b><b>Appointment Contact No.</b></div>${locationRows}</section><div class="source-strip card-source-strip"><span>${ic("link")}Source: <b>${esc(sourceText)}</b></span>${sourceUrl?`<span class="sep"></span><span>${ic("globe")}Website: <a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(new URL(sourceUrl).hostname)} ↗</a></span>`:""}</div></article>`;  return `<article class="doctor-card profile-card"><div class="doctor-card-top"><aside class="doctor-summary"><div class="summary-heading"><div class="doctor-photo">${photo}</div><div class="summary-name"><h2>${esc(d.name)} ${verified}</h2><p>${esc(desigs.join(" · ") || "NA")}</p></div></div><span class="department-pill">${esc(depts[0] || "Doctor")}</span>${extraSpecialties}<div class="summary-rule"></div><div class="summary-fact">${ic("pin")}<span>${esc(cityText || "NA")}</span></div>${hasExp(d) ? `<div class="summary-fact">${ic("cal")}<span>${esc(d.expText)} years experience</span></div>` : ""}<div class="summary-actions">${appointment}<button class="doctor-shortlist${shortlist.has(d.name) ? " on" : ""}" data-act="short" data-id="${d.id}" type="button" aria-pressed="${shortlist.has(d.name)}">${shortlist.has(d.name) ? "♥" : "♡"}</button></div></aside><section class="doctor-education"><h3>${ic("cap")}Education and qualifications</h3><div class="doctor-education-head"><b>Course</b><b>Institution</b><b>Year</b></div><div class="doctor-education-list">${educationRows || `<div class="doctor-education-row"><b>NA</b><i>—</i><em>N/A</em></div>`}</div></section></div><section class="doctor-locations"><h3>${ic("pin")}Practice locations <span>${branches.length}</span></h3><div class="doctor-location-head"><b>Branch / Hospital</b><b>Department</b><b>Designation</b><b>Location</b><b>Appointment contact</b><b>Doctor profile</b></div>${locationRows}</section></article>`;
 }
 function openProfile(d, selectedBranchIndex = -1) {
   const branches = d.branches.length ? d.branches : [{hospital:d.hospital,branch:"",city:"",area:"",url:""}];
@@ -511,7 +511,6 @@ function setupFilters() {
   optionSet($("#filter-qualification"), qualifications, "All qualifications");
 }
 function applyFilters() {
-  const nameQuery = $("#search-name").value.trim().toLowerCase();
   const hospital = selectedFilters["filter-hospital"];
   const experience = selectedFilters["filter-experience"];
   const department = selectedFilters["filter-department"];
@@ -522,7 +521,6 @@ function applyFilters() {
   view = DOCS.filter(d => {
     const branches = d.branches || [];
     const branchRecords = branches.length ? branches : [{hospital:d.hospital,city:d.city,state:d.state}];
-    const nameMatch = !nameQuery || d.name.toLowerCase().includes(nameQuery);
     const hospitalMatch = !hospital.size || branchRecords.some(b => hospital.has(b.hospital || d.hospital));
     const departmentMatch = !department.size || lines(d.dept).some(value => department.has(value));
     const designationMatch = !designation.size || lines(d.desig).some(value => designation.has(value));
@@ -540,7 +538,7 @@ function applyFilters() {
       experience.has("26to30") && years > 25 && years <= 30 ||
       experience.has("over30") && years > 30
     ));
-    return nameMatch && hospitalMatch && experienceMatch && departmentMatch && designationMatch && cityMatch && locationMatch && qualificationMatch;
+    return hospitalMatch && experienceMatch && departmentMatch && designationMatch && cityMatch && locationMatch && qualificationMatch;
   });
   const sort = $("#sort-by").value;
   if (sort === "experience") view.sort((a, b) => (Number(b.exp) || parseFloat(b.expText) || 0) - (Number(a.exp) || parseFloat(a.expText) || 0));
@@ -554,7 +552,9 @@ function applyFilters() {
   const on=shortlist.has(d.name);
   document.querySelectorAll(`[data-act="short"][data-id="${d.id}"]`).forEach(b=>{
     b.classList.toggle("on",on); b.setAttribute("aria-pressed",String(on));
-    b.textContent=b.classList.contains("shortlist-icon")?(on || b.closest(".list-shortlist") ? "♥" : "♡"):(on?"♥ Shortlisted":"♡ Shortlist");
+    if (b.classList.contains("shortlist-icon")) b.textContent = on ? "♥" : "♡";
+    else if (b.classList.contains("doctor-shortlist")) b.innerHTML = `<span class="shortlist-heart">${on ? "♥" : "♡"}</span><span>Shortlist</span>`;
+    else b.textContent = on ? "♥ Shortlisted" : "♡ Shortlist";
     b.setAttribute("aria-label",`${on?"Remove from":"Add to"} shortlist`);
   });
 }
@@ -645,8 +645,7 @@ $("#gridhead").addEventListener("click", e => {
     activeFilterId = null;
   }
 });
-$("#search-form").addEventListener("submit",e=>{e.preventDefault();applyFilters();});
-$("#search-name").addEventListener("input",applyFilters);
+$("#search-form").addEventListener("submit", e => e.preventDefault());
 ["#filter-hospital","#filter-experience","#filter-department","#filter-designation","#filter-city","#filter-location","#filter-qualification","#sort-by"].forEach(s=>$(s).addEventListener("change",applyFilters));
 
 $("#page-size").addEventListener("change",e=>{pageSize=+e.target.value;page=1;render();});

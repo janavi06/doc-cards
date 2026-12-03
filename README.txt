@@ -75,3 +75,38 @@ Select-all filter refinement
 - Added a Select All checkbox at the top of every filter dropdown in both Cards and List views.
 - Select All checks every option for that filter; unchecking it clears that filter's selected options.
 - Individual options remain multi-selectable, and the dropdown stays open while selections are changed.
+
+
+Latest requested refinements
+- Search input placeholder now reads “Search doctor or doctor name”.
+- Card-view shortlist heart is larger and uses an outlined, neutral heart until selected.
+- Card experience label uses “Years” with a capital Y.
+- List-view EXP sublabel “(IN YRS)” uses a smaller font.
+- List-view shortlist hearts are outlined and neutral until selected, then filled.
+
+
+Latest alignment refinement
+- Expanded the List table evenly from the left and right for a wider working area.
+- Unified the header and doctor-row grid columns so every heading sits directly above its matching data column.
+- Increased the Shortlist column width so its heading fits without clipping or shifting.
+- Placed each Branch value and its View Profile action side by side.
+- Existing doctor records, filters, cards, shortlist behavior and profile actions are retained.
+
+
+Latest screenshot-based refinement
+- Extended the List header strip to match the full width of the doctor-row grid.
+- Increased header height and kept heading labels centered within their corresponding columns.
+- Sharpened doctor-name typography with a crisp sans-serif font and stronger weight.
+- Reduced the Experience and Branch column widths while retaining the other columns.
+
+
+List-view heading alignment fix
+- The List header was narrower than the doctor rows (header resolved to its container width while the rows use min(100vw - 40px, 1840px)), so headings drifted away from their columns.
+- The header now has exactly the same width and centring as the rows and shares the same eight grid columns, so S. NO., DOCTOR, EDUCATION, EXP, DEPARTMENT, DESIGNATION, BRANCH and SHORTLIST sit directly above their data columns.
+- Change is a single override appended at the end of style.css. No other files, data, filters, cards or behaviour were touched.
+
+
+List-view heading alignment fix
+- The List header was narrower than the doctor rows (header resolved to its container width while the rows use min(100vw - 40px, 1840px)), so headings drifted away from their columns.
+- The header now has exactly the same width and centring as the rows and shares the same eight grid columns, so S. NO., DOCTOR, EDUCATION, EXP, DEPARTMENT, DESIGNATION, BRANCH and SHORTLIST sit directly above their data columns.
+- Change is a single override appended at the end of style.css. No other files, data, filters, cards or behaviour were touched.
