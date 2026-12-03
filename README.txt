@@ -63,3 +63,9 @@ Experience heading final adjustment: EXP and (IN YRS) appear beside each other o
 Latest requested changes
 - Added a checkbox indicator at the left of each option in Card and List filter dropdowns. The checked box indicates the currently selected filter option.
 - Removed the City column from List view; the remaining columns and doctor records are retained.
+
+
+Latest layout adjustment
+- The filter panel now appears above the search field and Cards/List view toggle.
+- The search field and Cards/List toggle are positioned together below the filters.
+- Existing doctor data, filter behavior, cards, list layout and other features are retained.

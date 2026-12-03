@@ -327,6 +327,12 @@ function render() {
   controlsHome.append(viewControls);
   $("#toolbar-search-slot").append(searchPanel);
   $("#card-controls-slot").append(filtersPanel);
+  // Place the filter panel above the search and Cards/List controls.
+  const cardControlsSlot = $("#card-controls-slot");
+  const resultsToolbar = document.querySelector(".results-toolbar");
+  if (cardControlsSlot && resultsToolbar && resultsToolbar.parentNode) {
+    resultsToolbar.parentNode.insertBefore(cardControlsSlot, resultsToolbar);
+  }
   filterLabels.forEach(label => filtersPanel.append(label));
   filtersPanel.hidden = false;
   filtersPanel.querySelectorAll("label").forEach(label => {
